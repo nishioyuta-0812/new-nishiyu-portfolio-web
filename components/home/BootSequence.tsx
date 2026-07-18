@@ -72,7 +72,7 @@ export const BootSequence = ({ onComplete }: BootSequenceProps) => {
             </circle>
           </svg>
         </div>
-        <p className="font-mono text-sm tracking-widest text-primary/80">
+        <p className="font-mono text-sm tracking-widest text-primary">
           {bootText}
           <span className="animate-pulse">_</span>
         </p>

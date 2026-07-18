@@ -164,7 +164,7 @@ export const HeroSection = ({
       {/* Scroll indicator */}
       <div className={`mt-8 transition-all duration-1000 delay-700 ${isVisible ? 'opacity-100' : 'opacity-0'}`}>
         <div className="flex flex-col items-center gap-2">
-          <span className="font-mono text-[10px] tracking-[0.25em] text-primary/30">SCROLL</span>
+          <span className="font-mono text-[10px] tracking-[0.25em] text-muted-foreground/70">SCROLL</span>
           <div className="h-8 w-[1px] animate-pulse bg-gradient-to-b from-primary/40 to-transparent" />
         </div>
       </div>

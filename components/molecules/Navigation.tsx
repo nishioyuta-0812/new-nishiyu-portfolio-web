@@ -27,7 +27,7 @@ export const Navigation = () => {
             <span
               className={cn(
                 'font-mono text-[10px] font-normal transition-colors duration-300',
-                isActive ? 'text-secondary' : 'text-primary/40 group-hover:text-primary/70'
+                isActive ? 'text-secondary' : 'text-muted-foreground/60 group-hover:text-primary/80'
               )}
             >
               {item.code}

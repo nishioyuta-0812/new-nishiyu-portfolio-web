@@ -50,7 +50,7 @@ export const Footer = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <Icon className="h-4 w-4 transition-transform duration-300 group-hover:scale-110" />
+                  <Icon aria-hidden className="h-4 w-4 transition-transform duration-300 group-hover:scale-110" />
                   <span className="sr-only">{link.label}</span>
                 </a>
               );
