@@ -4,38 +4,48 @@
 
 @layer base {
   :root {
-    /* SEED OS - Dark Cockpit Theme */
-    --background: 222 47% 4%;
+    /* ===== SEED OS — Refined HUD Minimal ===== */
+    /* Surfaces (tuned to the literal hexes previously hardcoded: #060a14 / #0a0f1e) */
+    --background: 223 54% 5%;
     --foreground: 210 40% 96%;
-    --card: 222 47% 6%;
+    --card: 225 50% 8%;
     --card-foreground: 210 40% 96%;
-    --popover: 222 47% 6%;
+    --popover: 225 50% 8%;
     --popover-foreground: 210 40% 96%;
     /* Freedom Gundam Blue */
     --primary: 210 100% 56%;
-    --primary-foreground: 222 47% 4%;
-    /* SEED Awakening Gold */
-    --secondary: 43 96% 56%;
-    --secondary-foreground: 222 47% 4%;
-    /* Coordinator Purple/Magenta */
-    --accent: 280 80% 60%;
+    --primary-foreground: 223 54% 5%;
+    /* SEED Gold (#e8b830) */
+    --secondary: 44 80% 55%;
+    --secondary-foreground: 223 54% 5%;
+    /* Kira Awakening Purple (#a855f7) */
+    --accent: 271 91% 65%;
     --accent-foreground: 210 40% 96%;
     /* Muted HUD */
     --muted: 222 30% 12%;
-    --muted-foreground: 210 20% 55%;
+    --muted-foreground: 215 20% 65%;
+    --success: 142 70% 45%;
     --destructive: 0 72% 51%;
     --destructive-foreground: 210 40% 96%;
-    /* Phase Shift Armor Border */
-    --border: 210 50% 15%;
-    --input: 210 50% 15%;
+    /* Hairline borders */
+    --border: 213 50% 14%;
+    --input: 213 50% 14%;
     --ring: 210 100% 56%;
     /* Chart colors */
     --chart-1: 210 100% 56%;
-    --chart-2: 43 96% 56%;
-    --chart-3: 280 80% 60%;
+    --chart-2: 44 80% 55%;
+    --chart-3: 271 91% 65%;
     --chart-4: 180 70% 50%;
     --chart-5: 350 80% 55%;
-    --radius: 0.5rem;
+    --radius: 0.375rem;
+
+    /* Type scale */
+    --text-display: clamp(2.5rem, 1.5rem + 4vw, 4.25rem);
+    --text-h1: clamp(2.25rem, 1.5rem + 3vw, 3.25rem);
+    --text-h2: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+
+    /* Rhythm */
+    --space-section: clamp(5rem, 12vh, 8rem);
   }
 }
 
@@ -46,9 +56,11 @@
   body {
     @apply bg-background text-foreground;
   }
-
-  .font-jp {
-    font-family: var(--font-noto-sans-jp);
+  a:focus-visible,
+  button:focus-visible,
+  [role='button']:focus-visible {
+    outline: 2px solid hsl(var(--ring) / 0.6);
+    outline-offset: 2px;
   }
 }
 
@@ -59,18 +71,10 @@
   50% { opacity: 0; }
 }
 
+/* scanline / phase-shift: consumers migrate in Phase 3-4, removed in Phase 5 */
 @keyframes scanline {
   0% { transform: translateY(-100%); }
   100% { transform: translateY(100vh); }
-}
-
-@keyframes hud-flicker {
-  0%, 100% { opacity: 1; }
-  92% { opacity: 1; }
-  93% { opacity: 0.8; }
-  94% { opacity: 1; }
-  96% { opacity: 0.9; }
-  97% { opacity: 1; }
 }
 
 @keyframes phase-shift {
@@ -79,23 +83,6 @@
   50% { border-color: hsl(43 96% 56% / 0.4); }
   75% { border-color: hsl(350 80% 55% / 0.4); }
   100% { border-color: hsl(210 100% 56% / 0.4); }
-}
-
-@keyframes seed-awakening {
-  0% { opacity: 0; transform: scale(0.8); filter: brightness(1); }
-  50% { opacity: 1; transform: scale(1.1); filter: brightness(1.5); }
-  100% { opacity: 0; transform: scale(1.3); filter: brightness(1); }
-}
-
-@keyframes target-lock {
-  0% { transform: scale(2) rotate(0deg); opacity: 0; }
-  50% { transform: scale(1) rotate(180deg); opacity: 1; }
-  100% { transform: scale(1) rotate(360deg); opacity: 1; }
-}
-
-@keyframes data-stream {
-  0% { background-position: 0% 0%; }
-  100% { background-position: 0% 100%; }
 }
 
 @keyframes holo-shimmer {
@@ -115,11 +102,6 @@
   50% { transform: translateY(-20px); }
 }
 
-@keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 5px hsl(210 100% 56% / 0.3); }
-  50% { box-shadow: 0 0 20px hsl(210 100% 56% / 0.6), 0 0 40px hsl(210 100% 56% / 0.2); }
-}
-
 @keyframes rotate {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
@@ -130,178 +112,39 @@
   100% { opacity: 0.8; transform: scale(1.2); }
 }
 
-@keyframes gradientShift {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
-
-/* ===== SEED Awakening Effect - Kira Yamato Purple ===== */
-
-@keyframes seed-descend {
-  0% { transform: translateY(-70vh) rotate(-20deg) scale(0.2); opacity: 0; filter: brightness(2) blur(2px); }
-  15% { opacity: 0.8; filter: brightness(1.5) blur(0); }
-  60% { transform: translateY(5px) rotate(10deg) scale(1); opacity: 1; filter: brightness(1); }
-  80% { transform: translateY(-8px) rotate(-3deg) scale(1.08); filter: brightness(1.3); }
-  100% { transform: translateY(0) rotate(0deg) scale(1); filter: brightness(1.5); }
-}
-
-@keyframes seed-inner-pulse {
-  0%, 100% { opacity: 0.3; filter: brightness(1); }
-  50% { opacity: 0.7; filter: brightness(2); }
-}
-
-@keyframes seed-crack-draw {
-  0% { stroke-dashoffset: 80; opacity: 0; }
-  30% { opacity: 1; }
-  100% { stroke-dashoffset: 0; opacity: 1; filter: drop-shadow(0 0 6px rgba(233, 213, 255, 0.9)); }
-}
-
-@keyframes seed-explode-core {
-  0% { transform: scale(1); filter: brightness(2); opacity: 1; }
-  15% { transform: scale(2.5); filter: brightness(8); opacity: 1; }
-  50% { transform: scale(6); filter: brightness(4); opacity: 0.6; }
-  100% { transform: scale(12); filter: brightness(1); opacity: 0; }
-}
-
-@keyframes screen-purple-veil {
-  0% { opacity: 0; }
-  8% { opacity: 0.9; }
-  25% { opacity: 0.85; }
-  50% { opacity: 0.6; }
-  80% { opacity: 0.2; }
-  100% { opacity: 0; }
-}
-
-@keyframes white-purple-flash {
-  0% { opacity: 0; }
-  8% { opacity: 1; }
-  25% { opacity: 0.95; }
-  50% { opacity: 0.5; }
-  100% { opacity: 0; }
-}
-
-@keyframes screen-shake {
-  0%, 100% { transform: translate(0, 0) rotate(0deg); }
-  5% { transform: translate(-6px, 4px) rotate(-0.3deg); }
-  10% { transform: translate(8px, -6px) rotate(0.5deg); }
-  15% { transform: translate(-10px, -3px) rotate(-0.4deg); }
-  20% { transform: translate(7px, 8px) rotate(0.3deg); }
-  25% { transform: translate(-5px, -7px) rotate(-0.2deg); }
-  30% { transform: translate(9px, 3px) rotate(0.4deg); }
-  35% { transform: translate(-4px, 6px) rotate(-0.3deg); }
-  40% { transform: translate(6px, -4px) rotate(0.2deg); }
-  50% { transform: translate(-3px, 2px) rotate(-0.1deg); }
-  60% { transform: translate(2px, -2px) rotate(0.1deg); }
-  70% { transform: translate(-1px, 1px); }
-  80% { transform: translate(1px, -1px); }
-}
-
-@keyframes fragment-fly {
-  0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; filter: brightness(3); }
-  30% { opacity: 0.9; filter: brightness(2); }
-  100% { transform: translate(var(--fx), var(--fy)) rotate(var(--fr)) scale(0.1); opacity: 0; filter: brightness(0.5); }
-}
-
-
-@keyframes energy-shockwave {
-  0% { transform: scale(0.2); opacity: 0; border-width: 4px; }
-  15% { opacity: 1; }
-  100% { transform: scale(6); opacity: 0; border-width: 0.5px; }
-}
-
-@keyframes avatar-seed-zoom {
-  0% { transform: scale(1); }
-  30% { transform: scale(1.8); }
-  60% { transform: scale(1.5); }
-  100% { transform: scale(1); }
-}
-
-@keyframes iris-purple-overlay {
-  0% { opacity: 0; }
-  20% { opacity: 0.7; }
-  60% { opacity: 0.5; }
-  100% { opacity: 0; }
-}
-
-@keyframes avatar-purple-aura {
-  0% { box-shadow: 0 0 20px rgba(168, 85, 247, 0.2); }
-  20% { box-shadow: 0 0 60px rgba(168, 85, 247, 0.7), 0 0 120px rgba(168, 85, 247, 0.3), 0 0 200px rgba(124, 58, 237, 0.15); }
-  50% { box-shadow: 0 0 80px rgba(168, 85, 247, 0.6), 0 0 150px rgba(168, 85, 247, 0.25), 0 0 250px rgba(124, 58, 237, 0.1); }
-  80% { box-shadow: 0 0 50px rgba(168, 85, 247, 0.4), 0 0 100px rgba(168, 85, 247, 0.15); }
-  100% { box-shadow: 0 0 30px rgba(30, 144, 255, 0.2), inset 0 0 20px rgba(30, 144, 255, 0.1); }
-}
-
-@keyframes seed-text-reveal {
-  0% { opacity: 0; transform: scaleX(0.3); letter-spacing: 1.5em; filter: blur(12px) brightness(3); }
-  25% { opacity: 1; transform: scaleX(1); letter-spacing: 0.3em; filter: blur(0) brightness(1.5); }
-  65% { opacity: 1; transform: scaleX(1); letter-spacing: 0.3em; filter: blur(0) brightness(1); }
-  100% { opacity: 0; transform: scaleX(1.3); letter-spacing: 0.6em; filter: blur(8px) brightness(0.5); }
-}
-
-@keyframes purple-afterglow {
-  0% { opacity: 1; transform: scale(1); }
-  100% { opacity: 0; transform: scale(1.5); }
-}
-
-@keyframes horizontal-flash-line {
-  0% { transform: scaleX(0); opacity: 0; }
-  20% { transform: scaleX(1); opacity: 1; }
-  100% { transform: scaleX(1); opacity: 0; }
-}
-
-@keyframes starburst-expand {
-  0% { transform: scale(0) rotate(0deg); opacity: 0; filter: brightness(3); }
-  15% { transform: scale(0.6) rotate(3deg); opacity: 1; filter: brightness(2.5); }
-  50% { transform: scale(1) rotate(6deg); opacity: 0.9; filter: brightness(1.5); }
-  100% { transform: scale(1.2) rotate(8deg); opacity: 0; filter: brightness(1); }
-}
-
-@keyframes core-glow-sustain {
-  0% { opacity: 0; transform: scale(0.5); }
-  10% { opacity: 1; transform: scale(1); }
-  40% { opacity: 0.95; transform: scale(1.05); }
-  70% { opacity: 0.7; transform: scale(1.1); }
-  100% { opacity: 0; transform: scale(1.2); }
-}
-
-@keyframes starburst-sustain {
-  0% { opacity: 0.5; transform: scale(1) rotate(0deg); filter: brightness(1.3); }
-  50% { opacity: 0.3; transform: scale(1.05) rotate(2deg); filter: brightness(1.1); }
-  100% { opacity: 0; transform: scale(1.1) rotate(4deg); filter: brightness(0.8); }
-}
-
 /* ===== SEED OS Utility Classes ===== */
 
 @layer utilities {
+  /* Signature glow — homepage hero name only */
+  .text-glow {
+    text-shadow: 0 0 24px hsl(var(--primary) / 0.35);
+  }
+
+  /* Deprecated: pages migrate to plain headings + .text-glow (hero only). Removed in Phase 5 */
   .seed-text-glow {
     text-shadow: 0 0 10px hsl(210 100% 56% / 0.5), 0 0 30px hsl(210 100% 56% / 0.2);
   }
 
-  .seed-gold-glow {
-    text-shadow: 0 0 10px hsl(43 96% 56% / 0.6), 0 0 30px hsl(43 96% 56% / 0.3);
+  /* Ambient HUD grid — pair with a low opacity on the consumer (e.g. opacity-[0.02]) */
+  .bg-hud-grid {
+    background-image:
+      linear-gradient(hsl(var(--primary)) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--primary)) 1px, transparent 1px);
+    background-size: 60px 60px;
   }
 
-  .hud-border {
-    border: 1px solid hsl(210 100% 56% / 0.3);
-    box-shadow: inset 0 0 30px hsl(210 100% 56% / 0.05), 0 0 15px hsl(210 100% 56% / 0.1);
+  /* Film grain — pair with a low opacity on the consumer */
+  .bg-noise {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 160px 160px;
   }
 
-  .phase-shift-border {
-    animation: phase-shift 6s linear infinite;
+  /* Minimal-FUI signature: 8px notched top-right corner */
+  .hud-notch {
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%);
   }
 
-  .hud-panel {
-    background: linear-gradient(
-      135deg,
-      hsl(222 47% 8% / 0.95) 0%,
-      hsl(210 50% 10% / 0.9) 50%,
-      hsl(222 47% 6% / 0.95) 100%
-    );
-    backdrop-filter: blur(12px);
-    border: 1px solid hsl(210 100% 56% / 0.2);
-  }
-
+  /* Header glass — retired in Phase 4 in favor of bg-background/80 + backdrop-blur */
   .cockpit-glass {
     background: linear-gradient(
       135deg,
@@ -312,6 +155,7 @@
     backdrop-filter: blur(16px) saturate(1.5);
   }
 
+  /* Deprecated: consumers migrate in Phase 3-4, removed in Phase 5 */
   .scanline-overlay {
     background: repeating-linear-gradient(
       0deg,
@@ -321,6 +165,10 @@
       hsl(210 100% 56% / 0.02) 4px
     );
     pointer-events: none;
+  }
+
+  .phase-shift-border {
+    animation: phase-shift 6s linear infinite;
   }
 }
 
