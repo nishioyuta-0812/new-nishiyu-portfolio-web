@@ -1,17 +1,22 @@
 "use client";
 
 import { ExperienceCard } from '@/components/molecules/ExperienceCard';
+import { PageHero } from '@/components/molecules/PageHero';
+import { Reveal } from '@/components/molecules/Reveal';
+import { SectionHeader } from '@/components/molecules/SectionHeader';
 import { ValueCard } from '@/components/molecules/ValueCard';
-import { AboutCallToAction } from '@/components/organisms/AboutCallToAction';
+import { CtaPanel } from '@/components/organisms/CtaPanel';
+import { PageShell } from '@/components/template/PageShell';
+import { Button } from '@/components/ui/button';
 import {
   Heart,
   Lightbulb,
   Target,
   Users,
 } from 'lucide-react';
-import { useState, useEffect, useRef } from 'react';
+import Link from 'next/link';
 
-const experience = [
+const EXPERIENCE = [
   {
     period: '2025 - 現在',
     role: 'フリーランス Webエンジニア',
@@ -26,7 +31,7 @@ const experience = [
     company: 'ヘルスケアアプリ、OEMヘルスケアアプリのサーバーサイド開発',
     description:
       'SESエンジニアとして、ヘルスケアアプリ、OEMヘルスケアアプリのサーバーサイド開発プロジェクトに参加。主にバックエンドの開発を担当し、API設計、データベース設計などを行いました。 また、APIだけではなくネイティブアプリ内で表示するWebViewの開発も行い、フロントエンドからバックエンドまで幅広く対応しました。こちらも新規アプリケーションの立ち上げなども行いました。',
-      tags: ['Ruby', 'Rails', 'AWS', 'CircleCI', 'CI/CD', 'Terraform', 'Docker', 'Kubernetes', 'MySQL', 'Redis', 'tailwindcss', 'Datadog', 'Sentry', 'Scrum開発'],
+    tags: ['Ruby', 'Rails', 'AWS', 'CircleCI', 'CI/CD', 'Terraform', 'Docker', 'Kubernetes', 'MySQL', 'Redis', 'tailwindcss', 'Datadog', 'Sentry', 'Scrum開発'],
   },
   {
     period: '2020 - 2022',
@@ -34,20 +39,20 @@ const experience = [
     company: 'BtoB向けビジネス情報webアプリ改修',
     description:
       'SESエンジニアとして、BtoB向けビジネス情報webアプリの改修プロジェクトに参加。主にビジネスサイドとのコミュニケーションと開発を担当し、要件定義から実装、リリース、保守までを行いました。フロントエンドからバックエンド、インフラなどフルスタックでの開発業務を行いました。マイクロフロントエンドを一から構築し、CI/CDの導入を行い、開発効率を大幅に向上させました。',
-    tags: ['Kotlin', 'Dart', 'TypeScript', 'Elixir', 'clojure', 'SpringBoot', 'Docker', 'Bootstrap', 'Thymeleaf', 'JUnit', 'AngularDart', 'Docker', 'kubernetes', 'Gauge', 'Selenium', 'GCP', 'TDD', 'DDD', 'AngularTS', 'phoenix', 'Duct', 'svelte', 'vite', 'ArgoCD', 'helm', 'skaffold', 'CDC', 'Jenkins', 'アジャイル開発', 'XP'],
+    tags: ['Kotlin', 'Dart', 'TypeScript', 'Elixir', 'clojure', 'SpringBoot', 'Docker', 'Bootstrap', 'Thymeleaf', 'JUnit', 'AngularDart', 'kubernetes', 'Gauge', 'Selenium', 'GCP', 'TDD', 'DDD', 'AngularTS', 'phoenix', 'Duct', 'svelte', 'vite', 'ArgoCD', 'helm', 'skaffold', 'CDC', 'Jenkins', 'アジャイル開発', 'XP'],
   },
-];
+] as const;
 
-const education = [
+const EDUCATION = [
   {
     period: '2016 - 2020',
     degree: '経済大学卒業',
     school: '東京経済大学',
     description: '経済学を専攻',
   },
-];
+] as const;
 
-const values = [
+const VALUES = [
   {
     icon: Heart,
     title: '品質へのこだわり',
@@ -68,185 +73,86 @@ const values = [
     title: '目標達成への情熱',
     description: 'プロジェクトの目標達成に向けて、課題を積極的に解決し、価値を届けることに全力を注ぎます。',
   },
-];
+] as const;
 
 export default function About() {
-  const [isVisible, setIsVisible] = useState(false);
-  const [visibleSections, setVisibleSections] = useState<Set<string>>(new Set());
-
-  const heroRef = useRef(null);
-  const experienceRef = useRef(null);
-  const valuesRef = useRef(null);
-  const ctaRef = useRef(null);
-
-  useEffect(() => {
-    const timer = setTimeout(() => setIsVisible(true), 100);
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          setVisibleSections(prev => new Set([...prev, entry.target.id]));
-        }
-      });
-    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
-
-    [heroRef, experienceRef, valuesRef, ctaRef].forEach(ref => {
-      if (ref.current) observer.observe(ref.current);
-    });
-
-    return () => {
-      clearTimeout(timer);
-      observer.disconnect();
-    };
-  }, []);
-
   return (
-    <div className="relative overflow-hidden bg-[#060a14]">
-      {/* Background grid */}
-      <div className="fixed inset-0 pointer-events-none opacity-[0.02]"
-        style={{
-          backgroundImage: `
-            linear-gradient(rgba(30, 144, 255, 1) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(30, 144, 255, 1) 1px, transparent 1px)
-          `,
-          backgroundSize: '60px 60px'
-        }}
+    <PageShell>
+      <PageHero
+        label="PILOT PROFILE"
+        title="私について"
+        lead="技術を通じて、ユーザーとビジネスに価値を提供することを使命としています。フロントエンドからバックエンドまで、幅広い技術スタックを活用して、最適なソリューションを実現します。"
       />
 
-      <div className="flex flex-col gap-20 py-8 md:py-16 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Hero Section */}
-        <section
-          ref={heroRef}
-          id="hero"
-          className="flex flex-col items-center gap-8 text-center min-h-[50vh] justify-center"
+      {/* Career History */}
+      <section>
+        <Reveal className="mb-14">
+          <SectionHeader
+            label="MISSION LOG"
+            title="経歴"
+            description="これまでのキャリアと主な成果をご紹介します。"
+          />
+        </Reveal>
+        <div className="space-y-6">
+          {EXPERIENCE.map((item, index) => (
+            <Reveal key={item.period} delay={index * 150}>
+              <ExperienceCard
+                type="work"
+                title={item.role}
+                organization={item.company}
+                period={item.period}
+                description={item.description}
+                tags={item.tags}
+              />
+            </Reveal>
+          ))}
+          {EDUCATION.map((item, index) => (
+            <Reveal key={item.period} delay={(EXPERIENCE.length + index) * 150}>
+              <ExperienceCard
+                type="education"
+                title={item.degree}
+                organization={item.school}
+                period={item.period}
+                description={item.description}
+              />
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {/* Values */}
+      <section>
+        <Reveal className="mb-14">
+          <SectionHeader
+            label="CORE VALUES"
+            title="価値観"
+            description="エンジニアとしての信念と大切にしていること"
+          />
+        </Reveal>
+        <div className="grid gap-6 sm:grid-cols-2">
+          {VALUES.map((value, index) => (
+            <Reveal key={value.title} delay={index * 150}>
+              <ValueCard icon={value.icon} title={value.title} description={value.description} />
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {/* Call to Action */}
+      <Reveal>
+        <CtaPanel
+          label="MISSION REQUEST"
+          title="一緒に素晴らしいものを作りましょう"
+          description="新しいプロジェクトや機会についてのご相談をお待ちしています。"
         >
-          <div className={`space-y-6 max-w-4xl transition-all duration-1000 delay-300 transform ${
-            isVisible ? 'translate-y-0 opacity-100' : 'translate-y-20 opacity-0'
-          }`}>
-            <div className="flex items-center justify-center gap-3 mb-4">
-              <div className="w-12 h-[1px] bg-gradient-to-r from-transparent to-[#1e90ff]/50" />
-              <span className="font-mono text-xs text-[#e8b830]/60 tracking-widest">PILOT PROFILE</span>
-              <div className="w-12 h-[1px] bg-gradient-to-l from-transparent to-[#1e90ff]/50" />
-            </div>
-            <h1 className="font-jp text-4xl md:text-6xl font-bold text-white seed-text-glow tracking-wider">
-              私について
-            </h1>
-            <p className="text-lg md:text-xl text-[#1e90ff]/60 leading-relaxed">
-              技術を通じて、ユーザーとビジネスに価値を提供することを使命としています。
-              <br className="hidden sm:block" />
-              フロントエンドからバックエンドまで、幅広い技術スタックを活用して、
-              <br className="hidden sm:block" />
-              最適なソリューションを実現します。
-            </p>
-          </div>
-        </section>
-
-        {/* Career History */}
-        <section ref={experienceRef} id="experience" className="mb-32">
-          <div className={`mb-16 text-center transition-all duration-1000 transform ${
-            visibleSections.has('experience') ? 'translate-y-0 opacity-100' : 'translate-y-20 opacity-0'
-          }`}>
-            <div className="flex items-center justify-center gap-3 mb-4">
-              <div className="w-12 h-[1px] bg-gradient-to-r from-transparent to-[#1e90ff]/50" />
-              <span className="font-mono text-xs text-[#e8b830]/60 tracking-widest">MISSION LOG</span>
-              <div className="w-12 h-[1px] bg-gradient-to-l from-transparent to-[#1e90ff]/50" />
-            </div>
-            <h2 className="font-jp mb-4 text-3xl md:text-4xl font-bold bg-gradient-to-r from-[#1e90ff] to-[#00bfff] bg-clip-text text-transparent">
-              経歴
-            </h2>
-            <p className="text-[#1e90ff]/50 max-w-2xl mx-auto">
-              これまでのキャリアと主な成果をご紹介します。
-            </p>
-          </div>
-          <div className="space-y-6">
-            {experience.map((item, index) => (
-              <div
-                key={index}
-                className={`transition-all duration-700 transform ${
-                  visibleSections.has('experience') ? 'translate-y-0 opacity-100' : 'translate-y-20 opacity-0'
-                }`}
-                style={{
-                  transitionDelay: visibleSections.has('experience') ? `${index * 150}ms` : '0ms'
-                }}
-              >
-                <ExperienceCard
-                  type="work"
-                  title={item.role}
-                  organization={item.company}
-                  period={item.period}
-                  description={item.description}
-                  tags={item.tags}
-                />
-              </div>
-            ))}
-            {education.map((item, index) => (
-              <div
-                key={index}
-                className={`transition-all duration-700 transform ${
-                  visibleSections.has('experience') ? 'translate-y-0 opacity-100' : 'translate-y-20 opacity-0'
-                }`}
-                style={{
-                  transitionDelay: visibleSections.has('experience') ? `${(experience.length + index) * 150}ms` : '0ms'
-                }}
-              >
-                <ExperienceCard
-                  type="education"
-                  title={item.degree}
-                  organization={item.school}
-                  period={item.period}
-                  description={item.description}
-                />
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Values */}
-        <section ref={valuesRef} id="values" className="mb-32">
-          <div className={`mb-16 text-center transition-all duration-1000 transform ${
-            visibleSections.has('values') ? 'translate-y-0 opacity-100' : 'translate-y-20 opacity-0'
-          }`}>
-            <div className="flex items-center justify-center gap-3 mb-4">
-              <div className="w-12 h-[1px] bg-gradient-to-r from-transparent to-[#1e90ff]/50" />
-              <span className="font-mono text-xs text-[#e8b830]/60 tracking-widest">CORE VALUES</span>
-              <div className="w-12 h-[1px] bg-gradient-to-l from-transparent to-[#1e90ff]/50" />
-            </div>
-            <h2 className="font-jp mb-4 text-3xl md:text-4xl font-bold bg-gradient-to-r from-[#1e90ff] to-[#00bfff] bg-clip-text text-transparent">
-              価値観
-            </h2>
-            <p className="text-[#1e90ff]/50 max-w-2xl mx-auto">
-              エンジニアとしての信念と大切にしていること
-            </p>
-          </div>
-          <div className="grid gap-6 sm:grid-cols-2">
-            {values.map((value, index) => {
-              const Icon = value.icon;
-              return (
-                <div
-                  key={index}
-                  className={`transition-all duration-700 transform ${
-                    visibleSections.has('values') ? 'translate-y-0 opacity-100' : 'translate-y-20 opacity-0'
-                  }`}
-                  style={{
-                    transitionDelay: visibleSections.has('values') ? `${index * 150}ms` : '0ms'
-                  }}
-                >
-                  <ValueCard icon={Icon} title={value.title} description={value.description} />
-                </div>
-              );
-            })}
-          </div>
-        </section>
-
-        {/* Call to Action */}
-        <section ref={ctaRef} id="cta" className="text-center">
-          <div className={`transition-all duration-1000 transform ${
-            visibleSections.has('cta') ? 'translate-y-0 opacity-100' : 'translate-y-20 opacity-0'
-          }`}>
-            <AboutCallToAction />
-          </div>
-        </section>
-      </div>
-    </div>
+          <Button asChild size="lg" variant="hud">
+            <Link href="/contact">お問い合わせ</Link>
+          </Button>
+          <Button asChild size="lg" variant="hudOutline">
+            <Link href="/projects">プロジェクトを見る</Link>
+          </Button>
+        </CtaPanel>
+      </Reveal>
+    </PageShell>
   );
 }
