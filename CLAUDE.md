@@ -25,10 +25,10 @@ This is a Next.js portfolio website for a software engineer with static export c
 
 The project follows atomic design principles:
 
-- **`components/atoms/`** - Basic UI elements (BackgroundGradient, Logo, PageTitle)
+- **`components/atoms/`** - Basic UI elements (Logo, etc.)
 - **`components/molecules/`** - Composite components (BlogPostHeader, ContactInfoCard, ExperienceCard, Navigation, etc.)
 - **`components/organisms/`** - Complex sections (Header, Footer, ContactForm, BlogCard, etc.)
-- **`components/template/`** - Page layout templates (PageLayout)
+- **`components/template/`** - Page layout templates (BlogPageLayout)
 - **`components/ui/`** - shadcn/ui components
 
 ### Data Management

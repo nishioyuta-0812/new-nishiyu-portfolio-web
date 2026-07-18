@@ -4,6 +4,7 @@ import { Inter, Noto_Sans_JP } from 'next/font/google';
 import { ThemeProvider } from '@/components/theme-provider';
 import { Header } from '@/components/organisms/Header';
 import { Footer } from '@/components/organisms/Footer';
+import { Toaster } from '@/components/ui/toaster';
 
 const inter = Inter({ subsets: ['latin'] });
 const notoSansJP = Noto_Sans_JP({
@@ -30,12 +31,12 @@ export default function RootLayout({
           attribute="class"
           defaultTheme="dark"
           forcedTheme="dark"
-          enableSystem
           disableTransitionOnChange
         >
           <Header />
           <main className="min-h-screen">{children}</main>
           <Footer />
+          <Toaster />
         </ThemeProvider>
       </body>
     </html>
