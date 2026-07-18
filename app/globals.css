@@ -71,20 +71,6 @@
   50% { opacity: 0; }
 }
 
-/* scanline / phase-shift: consumers migrate in Phase 3-4, removed in Phase 5 */
-@keyframes scanline {
-  0% { transform: translateY(-100%); }
-  100% { transform: translateY(100vh); }
-}
-
-@keyframes phase-shift {
-  0% { border-color: hsl(210 100% 56% / 0.4); }
-  25% { border-color: hsl(280 80% 60% / 0.4); }
-  50% { border-color: hsl(43 96% 56% / 0.4); }
-  75% { border-color: hsl(350 80% 55% / 0.4); }
-  100% { border-color: hsl(210 100% 56% / 0.4); }
-}
-
 @keyframes holo-shimmer {
   0% { background-position: -200% 0; }
   100% { background-position: 200% 0; }
@@ -120,11 +106,6 @@
     text-shadow: 0 0 24px hsl(var(--primary) / 0.35);
   }
 
-  /* Deprecated: pages migrate to plain headings + .text-glow (hero only). Removed in Phase 5 */
-  .seed-text-glow {
-    text-shadow: 0 0 10px hsl(210 100% 56% / 0.5), 0 0 30px hsl(210 100% 56% / 0.2);
-  }
-
   /* Ambient HUD grid — pair with a low opacity on the consumer (e.g. opacity-[0.02]) */
   .bg-hud-grid {
     background-image:
@@ -153,32 +134,6 @@
     );
   }
 
-  /* Header glass — retired in Phase 4 in favor of bg-background/80 + backdrop-blur */
-  .cockpit-glass {
-    background: linear-gradient(
-      135deg,
-      hsl(222 47% 6% / 0.8) 0%,
-      hsl(210 40% 8% / 0.6) 50%,
-      hsl(222 47% 6% / 0.8) 100%
-    );
-    backdrop-filter: blur(16px) saturate(1.5);
-  }
-
-  /* Deprecated: consumers migrate in Phase 3-4, removed in Phase 5 */
-  .scanline-overlay {
-    background: repeating-linear-gradient(
-      0deg,
-      transparent,
-      transparent 2px,
-      hsl(210 100% 56% / 0.02) 2px,
-      hsl(210 100% 56% / 0.02) 4px
-    );
-    pointer-events: none;
-  }
-
-  .phase-shift-border {
-    animation: phase-shift 6s linear infinite;
-  }
 }
 
 /* ===== Reduced Motion ===== */

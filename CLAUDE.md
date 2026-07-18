@@ -25,11 +25,19 @@ This is a Next.js portfolio website for a software engineer with static export c
 
 The project follows atomic design principles:
 
-- **`components/atoms/`** - Basic UI elements (Logo, etc.)
-- **`components/molecules/`** - Composite components (BlogPostHeader, ContactInfoCard, ExperienceCard, Navigation, etc.)
-- **`components/organisms/`** - Complex sections (Header, Footer, ContactForm, BlogCard, etc.)
-- **`components/template/`** - Page layout templates (BlogPageLayout)
+- **`components/atoms/`** - Basic UI elements (Logo, HudCorners, TagChip, StatusIndicator, SystemClock)
+- **`components/molecules/`** - Composite components (HudCard, SectionHeader, PageHero, Reveal, Navigation, ExperienceCard, etc.)
+- **`components/organisms/`** - Complex sections (Header, Footer, ContactForm, BlogCard, CtaPanel)
+- **`components/home/`** - Homepage feature components (HeroSection, SeedAwakening, BootSequence, Starfield, TypingTitle, SkillsSection)
+- **`components/template/`** - Page layout templates (PageShell, BlogPageLayout)
 - **`components/ui/`** - shadcn/ui components
+
+Shared building blocks:
+- `HudCard` is THE cockpit card (hairline border + corner brackets). Do not hand-roll card recipes.
+- `PageShell` wraps every route (grid/noise/vignette ambient layers + container). Server-safe.
+- `hooks/use-scroll-reveal.ts` + `Reveal` handle scroll entrance animations. Do not add per-page IntersectionObservers.
+- `hooks/use-seed-awakening.ts` owns the SEED awakening state machine (phase timings are protected behavior).
+- `lib/navigation.ts` is the single source for nav items.
 
 ### Data Management
 
@@ -54,10 +62,12 @@ Environment variables required:
 
 ### Styling Configuration
 
+- **Design direction: "Refined HUD Minimal"** — Gundam SEED cockpit identity with a subtraction aesthetic (hairline borders, generous whitespace, restrained glow)
 - **Dark theme forced** via ThemeProvider
-- **CSS variables** for theme colors
-- **Japanese font support** with Noto Sans JP
-- **Custom animations** and gradients throughout
+- **Single token source**: HSL CSS variables in `app/globals.css`, consumed via Tailwind semantic classes (`primary` = Freedom blue, `secondary` = SEED gold, `accent` = Kira awakening purple). Never hardcode hex values in components — the only quarantine zone is the cinematic literals inside `components/home/SeedAwakening.tsx`
+- **Fonts**: Inter (latin) + Noto Sans JP (`font-jp`) + JetBrains Mono (`font-mono`, the HUD voice) loaded via next/font
+- **Type scale**: `--text-display` / `--text-h1` / `--text-h2` clamp() variables
+- **Animations**: CSS keyframes only (no motion library). Awakening keyframes live in `app/seed-awakening.css`
 - **Responsive design** with mobile-first approach
 
 ### Content Management
