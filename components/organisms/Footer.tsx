@@ -1,63 +1,52 @@
 'use client';
 
 import { Logo } from '@/components/atoms/Logo';
-import Link from 'next/link';
-import { FaGithub } from "react-icons/fa";
-import { BsTwitterX } from "react-icons/bs";
-import { SiGmail } from "react-icons/si";
+import { StatusIndicator } from '@/components/atoms/StatusIndicator';
+import { FaGithub } from 'react-icons/fa';
+import { BsTwitterX } from 'react-icons/bs';
+import { SiGmail } from 'react-icons/si';
 
-const socialLinks = [
+const SOCIAL_LINKS = [
   { icon: FaGithub, href: 'https://github.com/nishioyuta-0812', label: 'GitHub' },
   { icon: BsTwitterX, href: 'https://x.com/yutakun_27', label: 'X' },
   { icon: SiGmail, href: 'mailto:yutanishi0812@gmail.com', label: 'Email' },
-];
+] as const;
 
 export const Footer = () => {
   return (
-    <footer className="relative border-t border-[#1e90ff]/10 bg-[#060a14]/98 overflow-hidden">
-      {/* Background grid pattern */}
-      <div className="absolute inset-0 opacity-[0.03]"
-        style={{
-          backgroundImage: `
-            linear-gradient(rgba(30, 144, 255, 0.5) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(30, 144, 255, 0.5) 1px, transparent 1px)
-          `,
-          backgroundSize: '40px 40px'
-        }}
-      />
-
+    <footer className="relative overflow-hidden border-t border-primary/10 bg-background">
       {/* Ambient glow */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[1px] bg-gradient-to-r from-transparent via-[#1e90ff]/30 to-transparent" />
+      <div className="absolute left-1/2 top-0 h-[1px] w-[600px] -translate-x-1/2 bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
 
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 md:py-12 relative z-10">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 py-8 sm:px-6 md:py-12 lg:px-8">
         <div className="flex flex-col items-center gap-8 md:flex-row md:justify-between">
           {/* Left: Logo + Status */}
           <div className="flex flex-col items-center gap-3 md:items-start">
             <div className="flex items-center gap-3">
               <Logo />
               <div className="flex flex-col">
-                <span className="font-bold text-lg tracking-wider bg-gradient-to-r from-[#1e90ff] to-[#00bfff] bg-clip-text text-transparent">
+                <span className="text-base font-bold tracking-[0.2em] text-foreground">
                   NISHIYU
                 </span>
-                <span className="text-[10px] font-mono text-[#1e90ff]/40 tracking-widest">
+                <span className="font-mono text-[9px] tracking-[0.25em] text-primary/40">
                   PORTFOLIO v2.0
                 </span>
               </div>
             </div>
-            <p className="text-xs text-[#1e90ff]/30 font-mono">
+            <p className="font-mono text-xs text-muted-foreground/60">
               Built with Next.js &amp; Tailwind CSS
             </p>
           </div>
 
           {/* Right: Social Links */}
           <div className="flex gap-4">
-            {socialLinks.map((link) => {
+            {SOCIAL_LINKS.map((link) => {
               const Icon = link.icon;
               return (
                 <a
                   key={link.href}
                   href={link.href}
-                  className="group relative p-2.5 rounded border border-[#1e90ff]/15 bg-[#0a0f1e]/60 text-[#1e90ff]/50 hover:text-[#1e90ff] hover:border-[#1e90ff]/40 transition-all duration-300 hover:shadow-[0_0_15px_rgba(30,144,255,0.15)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1e90ff]/60"
+                  className="group relative rounded border border-primary/15 bg-card/60 p-2.5 text-primary/50 transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40 hover:text-primary hover:shadow-glow-sm"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -70,15 +59,12 @@ export const Footer = () => {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-8 pt-6 border-t border-[#1e90ff]/10">
+        <div className="mt-8 border-t border-primary/10 pt-6">
           <div className="flex flex-col items-center gap-2 sm:flex-row sm:justify-between">
-            <p className="text-xs text-[#1e90ff]/40 font-mono">
+            <p className="font-mono text-xs text-muted-foreground/60">
               © {new Date().getFullYear()} Yuta Nishio. All rights reserved.
             </p>
-            <div className="flex items-center gap-2 text-[10px] font-mono text-[#1e90ff]/35">
-              <div className="w-1 h-1 rounded-full bg-green-500/60" />
-              <span>ALL SYSTEMS NOMINAL</span>
-            </div>
+            <StatusIndicator label="ALL SYSTEMS NOMINAL" />
           </div>
         </div>
       </div>

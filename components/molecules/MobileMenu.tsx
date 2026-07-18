@@ -19,11 +19,11 @@ export const MobileMenu = () => {
           <Button
             variant="ghost"
             size="icon"
-            className="relative w-10 h-10 rounded-sm bg-[#0a0f1e]/60 backdrop-blur-sm border border-[#1e90ff]/20 hover:bg-[#1e90ff]/10 hover:border-[#1e90ff]/40 transition-all duration-300"
+            className="relative h-10 w-10 rounded-sm border border-primary/20 bg-card/60 backdrop-blur-sm transition-all duration-300 hover:border-primary/40 hover:bg-primary/10"
           >
-            <div className="relative w-6 h-6">
-              <Menu className={`h-5 w-5 text-[#1e90ff]/70 transition-all duration-300 ${isOpen ? 'rotate-90 opacity-0' : 'rotate-0 opacity-100'}`} />
-              <X className={`absolute top-0 left-0.5 h-4 w-4 text-[#1e90ff]/70 transition-all duration-300 ${isOpen ? 'rotate-0 opacity-100' : '-rotate-90 opacity-0'}`} />
+            <div className="relative h-6 w-6">
+              <Menu className={`h-5 w-5 text-primary/70 transition-all duration-300 ${isOpen ? 'rotate-90 opacity-0' : 'rotate-0 opacity-100'}`} />
+              <X className={`absolute left-0.5 top-0 h-4 w-4 text-primary/70 transition-all duration-300 ${isOpen ? 'rotate-0 opacity-100' : '-rotate-90 opacity-0'}`} />
             </div>
             <span className="sr-only">メニューを開く</span>
           </Button>
@@ -31,13 +31,13 @@ export const MobileMenu = () => {
 
         <SheetContent
           side="right"
-          className="w-72 bg-[#060a14]/98 backdrop-blur-xl border-l border-[#1e90ff]/15 p-0"
+          className="w-72 border-l border-primary/10 bg-background/95 p-0 backdrop-blur-xl"
         >
           {/* Header */}
-          <div className="p-6 border-b border-[#1e90ff]/10">
+          <div className="border-b border-primary/10 p-6">
             <div className="flex items-center gap-3">
-              <div className="w-2 h-2 rounded-full bg-[#e8b830]/60" />
-              <span className="font-mono text-xs text-[#e8b830]/50 tracking-widest">NAVIGATION</span>
+              <div className="h-2 w-2 rounded-full bg-secondary/60" />
+              <span className="font-mono text-xs tracking-[0.25em] text-secondary/50">NAVIGATION</span>
             </div>
           </div>
 
@@ -53,28 +53,28 @@ export const MobileMenu = () => {
                   onClick={() => setIsOpen(false)}
                   className="group relative"
                 >
-                  <div className={`
-                    relative z-10 flex items-center gap-4 px-4 py-3 rounded-sm transition-all duration-300
-                    ${isActive
-                      ? 'bg-[#1e90ff]/10 border border-[#1e90ff]/20'
-                      : 'hover:bg-[#1e90ff]/5'
-                    }
-                  `}>
-                    <span className={`font-mono text-[10px] ${isActive ? 'text-[#e8b830]/60' : 'text-[#1e90ff]/30'}`}>
+                  <div
+                    className={`relative z-10 flex items-center gap-4 rounded-sm px-4 py-3 transition-all duration-300 ${
+                      isActive
+                        ? 'border border-primary/20 bg-primary/10'
+                        : 'hover:bg-primary/5'
+                    }`}
+                  >
+                    <span className={`font-mono text-[10px] ${isActive ? 'text-secondary/60' : 'text-primary/30'}`}>
                       {item.code}
                     </span>
                     <div className="flex-1">
-                      <div className={`font-mono text-sm tracking-wider transition-all duration-300 ${
-                        isActive ? 'text-[#1e90ff]' : 'text-[#1e90ff]/50 group-hover:text-[#1e90ff]/80'
-                      }`}>
+                      <div
+                        className={`font-mono text-sm tracking-wider transition-all duration-300 ${
+                          isActive ? 'text-primary' : 'text-primary/50 group-hover:text-primary/80'
+                        }`}
+                      >
                         {item.label}
                       </div>
                     </div>
 
                     {/* Active indicator */}
-                    {isActive && (
-                      <div className="w-1.5 h-1.5 rounded-full bg-[#1e90ff]/80" />
-                    )}
+                    {isActive && <div className="h-1.5 w-1.5 rounded-full bg-primary/80" />}
                   </div>
                 </Link>
               );
@@ -82,13 +82,13 @@ export const MobileMenu = () => {
           </div>
 
           {/* Footer */}
-          <div className="absolute bottom-0 left-0 right-0 p-6 border-t border-[#1e90ff]/10">
+          <div className="absolute bottom-0 left-0 right-0 border-t border-primary/10 p-6">
             <div className="flex items-center justify-center gap-2">
-              <div className="w-1 h-1 rounded-full bg-[#1e90ff]/30" />
-              <span className="text-center font-mono text-[10px] text-[#1e90ff]/30 tracking-wider">
+              <div className="h-1 w-1 rounded-full bg-primary/30" />
+              <span className="text-center font-mono text-[10px] tracking-[0.25em] text-primary/30">
                 SEED OS v2.0
               </span>
-              <div className="w-1 h-1 rounded-full bg-[#1e90ff]/30" />
+              <div className="h-1 w-1 rounded-full bg-primary/30" />
             </div>
           </div>
         </SheetContent>
