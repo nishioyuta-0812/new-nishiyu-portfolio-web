@@ -49,7 +49,7 @@ export const Header = () => {
               <span className="text-base font-bold tracking-[0.2em] text-foreground">
                 NISHIYU
               </span>
-              <span className="hidden font-mono text-[9px] tracking-[0.25em] text-primary/70 sm:block">
+              <span className="hidden font-mono text-[9px] tracking-[0.25em] text-primary/90 sm:block">
                 SYSTEM ACTIVE
               </span>
             </div>
