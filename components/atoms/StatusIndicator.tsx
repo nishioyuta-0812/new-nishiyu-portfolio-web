@@ -19,7 +19,7 @@ export const StatusIndicator = ({
           tone === 'success' ? 'bg-success' : 'bg-primary'
         )}
       />
-      <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground/80">
+      <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
         {label}
       </span>
     </div>

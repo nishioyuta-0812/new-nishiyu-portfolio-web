@@ -33,7 +33,7 @@ export const Footer = () => {
                 </span>
               </div>
             </div>
-            <p className="font-mono text-xs text-muted-foreground/60">
+            <p className="font-mono text-xs text-muted-foreground/90">
               Built with Next.js &amp; Tailwind CSS
             </p>
           </div>
@@ -61,7 +61,7 @@ export const Footer = () => {
         {/* Bottom bar */}
         <div className="mt-8 border-t border-primary/10 pt-6">
           <div className="flex flex-col items-center gap-2 sm:flex-row sm:justify-between">
-            <p className="font-mono text-xs text-muted-foreground/60">
+            <p className="font-mono text-xs text-muted-foreground/90">
               © {new Date().getFullYear()} Yuta Nishio. All rights reserved.
             </p>
             <StatusIndicator label="ALL SYSTEMS NOMINAL" />
