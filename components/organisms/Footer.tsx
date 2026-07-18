@@ -28,7 +28,7 @@ export const Footer = () => {
                 <span className="text-base font-bold tracking-[0.2em] text-foreground">
                   NISHIYU
                 </span>
-                <span className="font-mono text-[9px] tracking-[0.25em] text-primary/40">
+                <span className="font-mono text-[9px] tracking-[0.25em] text-primary/70">
                   PORTFOLIO v2.0
                 </span>
               </div>
