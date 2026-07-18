@@ -2,19 +2,11 @@
 
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import { NAV_ITEMS } from '@/lib/navigation';
 import { Menu, X } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
-
-const navItems = [
-  { href: '/', label: 'HOME', code: '01' },
-  { href: '/about', label: 'ABOUT', code: '02' },
-  { href: '/projects', label: 'PROJECTS', code: '03' },
-  { href: '/skills', label: 'SKILLS', code: '04' },
-  { href: '/blog', label: 'BLOG', code: '05' },
-  { href: '/contact', label: 'CONTACT', code: '06' },
-];
 
 export const MobileMenu = () => {
   const pathname = usePathname();
@@ -51,7 +43,7 @@ export const MobileMenu = () => {
 
           {/* Navigation */}
           <div className="flex flex-col gap-1 p-4">
-            {navItems.map((item) => {
+            {NAV_ITEMS.map((item) => {
               const isActive = pathname === item.href;
 
               return (

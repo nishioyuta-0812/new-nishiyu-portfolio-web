@@ -1,18 +1,10 @@
 'use client';
 
+import { NAV_ITEMS } from '@/lib/navigation';
 import { cn } from '@/lib/utils';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
-
-const navItems = [
-  { href: '/', label: 'HOME', code: '01' },
-  { href: '/about', label: 'ABOUT', code: '02' },
-  { href: '/projects', label: 'PROJECTS', code: '03' },
-  { href: '/skills', label: 'SKILLS', code: '04' },
-  { href: '/blog', label: 'BLOG', code: '05' },
-  { href: '/contact', label: 'CONTACT', code: '06' },
-];
 
 export const Navigation = () => {
   const pathname = usePathname();
@@ -25,7 +17,7 @@ export const Navigation = () => {
         <div className="absolute -left-1 top-1/2 -translate-y-1/2 w-1 h-4 border-l border-t border-b border-[#1e90ff]/30" />
         <div className="absolute -right-1 top-1/2 -translate-y-1/2 w-1 h-4 border-r border-t border-b border-[#1e90ff]/30" />
 
-        {navItems.map((item) => {
+        {NAV_ITEMS.map((item) => {
           const isActive = pathname === item.href;
           const isHovered = hoveredItem === item.href;
 
