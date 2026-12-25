@@ -13,8 +13,9 @@ import {
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
+import { CONTACT_EMAIL, buildMailBody, buildMailtoUrl } from '@/lib/contact-mail';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Mail, Send, User } from 'lucide-react';
+import { Copy, Mail, Send, User } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import * as z from 'zod';
 
@@ -49,11 +50,24 @@ export const ContactForm = () => {
   });
 
   function onSubmit(values: z.infer<typeof formSchema>) {
+    window.location.href = buildMailtoUrl(values);
     toast({
-      title: 'お問い合わせを受け付けました',
-      description: '内容を確認次第、ご連絡させていただきます。',
+      title: 'まだ送信は完了していません',
+      description: 'メールアプリが開いたら、内容を確認して送信してください。',
     });
-    form.reset();
+  }
+
+  async function onCopy(values: z.infer<typeof formSchema>) {
+    try {
+      await navigator.clipboard.writeText(`件名: ${values.subject}\n${buildMailBody(values)}`);
+      toast({ title: '入力内容をコピーしました' });
+    } catch {
+      toast({
+        variant: 'destructive',
+        title: 'コピーできませんでした',
+        description: 'お手数ですが、入力内容を選択してコピーしてください。',
+      });
+    }
   }
 
   return (
@@ -64,7 +78,7 @@ export const ContactForm = () => {
       </div>
       <h2 className="font-jp text-2xl font-semibold text-foreground/90">お問い合わせフォーム</h2>
       <p className="mt-1 text-sm text-muted-foreground">
-        以下のフォームに必要事項をご入力ください。
+        入力してボタンを押すと、メールアプリが開きます。メールアプリで送信すると完了です。
       </p>
       <div className="mt-6">
         <Form {...form}>
@@ -138,8 +152,29 @@ export const ContactForm = () => {
             />
             <Button type="submit" size="lg" variant="hud" className="w-full gap-2">
               <Send className="h-4 w-4" />
-              送信する
+              メールアプリを開く
             </Button>
+            <div className="space-y-4 text-sm text-muted-foreground">
+              <p>
+                メールアプリが開かない場合は、入力内容をコピーして{' '}
+                <a
+                  href={`mailto:${CONTACT_EMAIL}`}
+                  className="text-primary/70 transition-colors duration-300 hover:text-primary"
+                >
+                  {CONTACT_EMAIL}
+                </a>{' '}
+                までお送りください。
+              </p>
+              <Button
+                type="button"
+                variant="hudOutline"
+                className="w-full gap-2"
+                onClick={form.handleSubmit(onCopy)}
+              >
+                <Copy className="h-4 w-4" />
+                入力内容をコピー
+              </Button>
+            </div>
           </form>
         </Form>
       </div>
