@@ -15,7 +15,7 @@ export default function BlogPageLayout({ blogPosts }: BlogPageLayoutProps) {
   return (
     <PageShell>
       <PageHero
-        label="DATA LOG"
+        titleEn="Blog"
         title="技術ブログ"
         lead="ソフトウェア開発に関する知見、最新技術のトレンド、プロジェクトでの経験などを発信しています。"
       />
@@ -24,7 +24,7 @@ export default function BlogPageLayout({ blogPosts }: BlogPageLayoutProps) {
       {blogPosts.length > 0 && (
         <section>
           <Reveal>
-            <SectionHeader label="FEATURED ENTRY" align="left" className="mb-8" />
+            <SectionHeader title="注目の記事" className="mb-8" />
             <BlogCard post={blogPosts[0]} variant="featured" />
           </Reveal>
         </section>
@@ -33,7 +33,7 @@ export default function BlogPageLayout({ blogPosts }: BlogPageLayoutProps) {
       {/* Recent Posts */}
       <section>
         <Reveal className="mb-10">
-          <SectionHeader label="RECENT ENTRIES" align="left" />
+          <SectionHeader title="最近の記事" />
         </Reveal>
 
         {blogPosts.length > 1 ? (

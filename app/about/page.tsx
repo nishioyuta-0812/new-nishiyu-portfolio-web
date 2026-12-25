@@ -7,14 +7,12 @@ import { SectionHeader } from '@/components/molecules/SectionHeader';
 import { ValueCard } from '@/components/molecules/ValueCard';
 import { CtaPanel } from '@/components/organisms/CtaPanel';
 import { PageShell } from '@/components/template/PageShell';
-import { Button } from '@/components/ui/button';
 import {
   Heart,
   Lightbulb,
   Target,
   Users,
 } from 'lucide-react';
-import Link from 'next/link';
 
 const EXPERIENCE = [
   {
@@ -79,7 +77,7 @@ export default function About() {
   return (
     <PageShell>
       <PageHero
-        label="PILOT PROFILE"
+        titleEn="About"
         title="私について"
         lead="技術を通じて、ユーザーとビジネスに価値を提供することを使命としています。フロントエンドからバックエンドまで、幅広い技術スタックを活用して、最適なソリューションを実現します。"
       />
@@ -88,7 +86,6 @@ export default function About() {
       <section>
         <Reveal className="mb-14">
           <SectionHeader
-            label="MISSION LOG"
             title="経歴"
             description="これまでのキャリアと主な成果をご紹介します。"
           />
@@ -124,7 +121,6 @@ export default function About() {
       <section>
         <Reveal className="mb-14">
           <SectionHeader
-            label="CORE VALUES"
             title="価値観"
             description="エンジニアとしての信念と大切にしていること"
           />
@@ -141,17 +137,13 @@ export default function About() {
       {/* Call to Action */}
       <Reveal>
         <CtaPanel
-          label="MISSION REQUEST"
           title="一緒に素晴らしいものを作りましょう"
           description="新しいプロジェクトや機会についてのご相談をお待ちしています。"
-        >
-          <Button asChild size="lg" variant="hud">
-            <Link href="/contact">お問い合わせ</Link>
-          </Button>
-          <Button asChild size="lg" variant="hudOutline">
-            <Link href="/projects">プロジェクトを見る</Link>
-          </Button>
-        </CtaPanel>
+          links={[
+            { href: '/contact', text: 'お問い合わせ' },
+            { href: '/projects', text: 'プロジェクトを見る' },
+          ]}
+        />
       </Reveal>
     </PageShell>
   );

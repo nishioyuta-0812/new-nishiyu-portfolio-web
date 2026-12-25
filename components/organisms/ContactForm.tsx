@@ -82,7 +82,7 @@ export const ContactForm = () => {
   }
 
   return (
-    <HudCard cornerSize="lg" hover={false} className="p-6 md:p-8">
+    <HudCard className="p-6 md:p-8">
       <div className="mb-2 flex items-center gap-2">
         <div className="h-1.5 w-1.5 rounded-full bg-secondary/60" />
         <span className="font-mono text-[10px] tracking-[0.25em] text-secondary/50">MSG-COMPOSE</span>

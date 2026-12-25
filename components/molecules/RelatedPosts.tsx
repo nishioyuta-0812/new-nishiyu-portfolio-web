@@ -14,11 +14,11 @@ interface RelatedPostsProps {
 export const RelatedPosts = ({ posts }: RelatedPostsProps) => {
   return (
     <section>
-      <SectionHeader label="RELATED ENTRIES" align="left" className="mb-8" />
+      <SectionHeader title="関連記事" className="mb-8" />
       <div className="grid gap-8 md:grid-cols-2">
         {posts.map((post) => (
           <Link key={post.id} href={`/blog/${post.id}`} className="block h-full">
-            <HudCard cornerSize="sm" className="h-full p-0">
+            <HudCard className="h-full p-0">
               <div className="grid grid-cols-3 gap-4">
                 <div className="relative h-full min-h-[120px]">
                   <Image
