@@ -75,7 +75,7 @@ export const HeroSection = ({ phase, onAvatarActivate }: HeroSectionProps) => {
             onClick={({ currentTarget }) => {
               if (phase !== 'idle') return;
               const { top, bottom, height } = currentTarget.getBoundingClientRect();
-              const extra = height * 0.4; // 1.8 倍に拡大する分を上下に確保する
+              const extra = height * 0.4 + 8; // 1.8 倍の拡大と画面の揺れ（上下最大 8px）を見込む
               if (top < extra || bottom + extra > window.innerHeight) {
                 currentTarget.scrollIntoView({
                   block: 'center',
