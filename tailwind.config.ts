@@ -45,9 +45,6 @@ const config: Config = {
           DEFAULT: 'hsl(var(--accent) / <alpha-value>)',
           foreground: 'hsl(var(--accent-foreground) / <alpha-value>)',
         },
-        success: {
-          DEFAULT: 'hsl(var(--success) / <alpha-value>)',
-        },
         destructive: {
           DEFAULT: 'hsl(var(--destructive) / <alpha-value>)',
           foreground: 'hsl(var(--destructive-foreground) / <alpha-value>)',
@@ -86,9 +83,6 @@ const config: Config = {
         sans: ['var(--font-inter)', 'var(--font-noto-sans-jp)', 'system-ui', 'sans-serif'],
         jp: ['var(--font-noto-sans-jp)', 'var(--font-inter)', 'sans-serif'],
         mono: ['var(--font-jetbrains-mono)', 'monospace'],
-      },
-      spacing: {
-        section: 'var(--space-section)',
       },
     },
   },

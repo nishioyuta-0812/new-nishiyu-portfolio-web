@@ -6,7 +6,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 - `npm run dev` - Start development server
 - `npm run build` - Build for production (static export)
-- `npm run start` - Start production server
+- `npx tsc --noEmit` - Check types
+- `npm test` - Run the Node tests for contact mail and blog excerpts
 - `npm run lint` - Run ESLint
 
 ## Architecture Overview
@@ -23,27 +24,25 @@ This is a Next.js portfolio website for a software engineer with static export c
 
 ### Component Architecture
 
-The project follows atomic design principles:
+- `components/atoms/` contains Logo and TagChip.
+- `components/molecules/` contains Navigation, MobileMenu, PageHero, SectionHeader, TagList, Reveal, ExperienceCard, ValueCard, ProjectCard, BlogPostHeader, BlogPostContent, PostMeta, RelatedPosts and ContactInfoCard.
+- `components/organisms/` contains Header, Footer, CtaPanel, BlogCard, ContactInfo and ContactForm.
+- `components/home/` contains HeroSection, Starfield, SeedAwakening, BootSequence, ProjectsSection and SkillsSection.
+- `components/template/` contains PageShell and BlogPageLayout.
+- `components/ui/` contains shared shadcn/ui components.
 
-- **`components/atoms/`** - Basic UI elements (Logo, HudCorners, TagChip, StatusIndicator, SystemClock)
-- **`components/molecules/`** - Composite components (HudCard, SectionHeader, PageHero, Reveal, Navigation, ExperienceCard, etc.)
-- **`components/organisms/`** - Complex sections (Header, Footer, ContactForm, BlogCard, CtaPanel)
-- **`components/home/`** - Homepage feature components (HeroSection, SeedAwakening, BootSequence, Starfield, TypingTitle, SkillsSection)
-- **`components/template/`** - Page layout templates (PageShell, BlogPageLayout)
-- **`components/ui/`** - shadcn/ui components
+Use PageShell on inner pages for width and vertical spacing. PageHero combines the English and Japanese titles in one h1. Articles use BlogPostHeader for the h1 and render Markdown h1 as h2. SectionHeader pairs a gold dot with an h2. Use CtaPanel for closing links and TagList with `size="sm"` for flush-left tags. BlogCard also renders related posts.
 
-Shared building blocks:
-- `HudCard` is THE cockpit card (hairline border + corner brackets). Do not hand-roll card recipes.
-- `PageShell` wraps every route (grid/noise/vignette ambient layers + container). Server-safe.
-- `hooks/use-scroll-reveal.ts` + `Reveal` handle scroll entrance animations. Do not add per-page IntersectionObservers.
-- `hooks/use-seed-awakening.ts` owns the SEED awakening state machine (phase timings are protected behavior).
-- `lib/navigation.ts` is the single source for nav items.
+Use Reveal with `hooks/use-scroll-reveal.ts` for short entrances. Keep content visible with reduced motion. Preserve the timing in `hooks/use-seed-awakening.ts`, the effect in `components/home/SeedAwakening.tsx` and the keyframes in `app/seed-awakening.css`. Keep the avatar centered horizontally.
 
 ### Data Management
 
 - **`lib/contentful.ts`** - Contentful client configuration and data fetching functions
   - `getAllPosts()` - Fetch all blog posts
   - `getPostById(id)` - Fetch single blog post by ID
+- `lib/navigation.ts` defines nav items. `lib/projects.ts` supplies projects to both the homepage and the projects page.
+- `lib/blog-excerpt.ts` extracts plain text for the list. BlogPostContent renders the original Markdown with react-markdown.
+- `lib/contact-mail.ts` builds a mailto URL and the plain text for copying. The visitor sends the message in their mail app. Keep form inputs intact.
 - **`lib/utils.ts`** - Utility functions (cn for class merging)
 
 Environment variables required:
@@ -62,20 +61,15 @@ Environment variables required:
 
 ### Styling Configuration
 
-- **Design direction: "Refined HUD Minimal"** — Gundam SEED cockpit identity with a subtraction aesthetic (hairline borders, generous whitespace, restrained glow)
-- **Dark theme forced** via ThemeProvider
-- **Single token source**: HSL CSS variables in `app/globals.css`, consumed via Tailwind semantic classes (`primary` = Freedom blue, `secondary` = SEED gold, `accent` = Kira awakening purple). Never hardcode hex values in components — the only quarantine zone is the cinematic literals inside `components/home/SeedAwakening.tsx`
-- **Fonts**: Inter (latin) + Noto Sans JP (`font-jp`) + JetBrains Mono (`font-mono`, the HUD voice) loaded via next/font
-- **Type scale**: `--text-display` / `--text-h1` / `--text-h2` clamp() variables
-- **Animations**: CSS keyframes only (no motion library). Awakening keyframes live in `app/seed-awakening.css`
-- **Responsive design** with mobile-first approach
+Orbital keeps the SEED cockpit orbit, sight marks and stars in the homepage hero. Use thin dividers, space and small dots on inner pages. Keep the first content visible above the fold. Show images without dark overlays.
+
+- ThemeProvider forces dark mode. Use the HSL tokens in `app/globals.css` through `tailwind.config.ts`. Use foreground and subtle for text, line for dividers, blue for actions, gold for small accents and purple only during awakening.
+- `app/layout.tsx` loads Inter, Noto Sans JP and JetBrains Mono. Use the mono face for dates, periods and technology names. PageHero uses `--text-display`.
+- Start with the mobile layout. At wide widths, place the profile beside the timeline and contact information beside the form. Separate blog dates from titles and keep articles in one reading column.
 
 ### Content Management
 
-Blog posts are managed through Contentful with the following structure:
-- Content type: `blog`
-- Fields: title, thumbnail, readTime, content
-- Rich text content support via `@contentful/rich-text-react-renderer`
+Contentful entries of type `blog` supply title, description, thumbnail, readTime, tags and Markdown content. The date comes from the update timestamp.
 
 ### Static Export Configuration
 
