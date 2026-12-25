@@ -11,7 +11,7 @@ export default function Contact() {
   return (
     <PageShell>
       <PageHero
-        label="COMM CHANNEL"
+        titleEn="Contact"
         title="お問い合わせ"
         lead="プロジェクトのご相談やお問い合わせは、下記フォームよりお気軽にご連絡ください。通常2営業日以内にご返信させていただきます。"
       />
@@ -19,7 +19,7 @@ export default function Contact() {
       {/* Contact Info */}
       <section>
         <Reveal>
-          <SectionHeader label="CONTACT DATA" align="left" className="mb-8" />
+          <SectionHeader title="連絡先" className="mb-8" />
           <ContactInfo />
         </Reveal>
       </section>
@@ -27,7 +27,6 @@ export default function Contact() {
       {/* Contact Form */}
       <section>
         <Reveal>
-          <SectionHeader label="TRANSMISSION FORM" align="left" className="mb-8" />
           <ContactForm />
         </Reveal>
       </section>

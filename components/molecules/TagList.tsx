@@ -7,7 +7,7 @@ interface TagListProps {
 
 export const TagList = ({ tags, size = 'md' }: TagListProps) => {
   return (
-    <div className="flex flex-wrap gap-1.5">
+    <div className="flex flex-wrap gap-x-4 gap-y-1">
       {tags.map((tag) => (
         <TagChip key={tag} label={tag} className={size === 'md' ? 'px-3' : undefined} />
       ))}

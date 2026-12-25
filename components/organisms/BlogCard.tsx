@@ -14,7 +14,7 @@ export const BlogCard = ({ post, variant = 'default' }: BlogCardProps) => {
   if (variant === 'featured') {
     return (
       <Link href={`/blog/${post.id}`} className="block">
-        <HudCard cornerSize="lg" className="p-0">
+        <HudCard className="p-0">
           <div className="grid grid-cols-1 md:grid-cols-2">
             <div className="relative h-64 min-h-[250px] md:h-full">
               <Image
@@ -49,7 +49,7 @@ export const BlogCard = ({ post, variant = 'default' }: BlogCardProps) => {
 
   return (
     <Link href={`/blog/${post.id}`} className="block h-full">
-      <HudCard cornerSize="sm" className="h-full p-0">
+      <HudCard className="h-full p-0">
         <div className="relative h-48">
           <Image
             src={post.image}

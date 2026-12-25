@@ -10,7 +10,7 @@ interface ContactInfoCardProps {
 
 export const ContactInfoCard = ({ icon: Icon, title, code, children }: ContactInfoCardProps) => {
   return (
-    <HudCard cornerSize="sm" className="h-full p-6">
+    <HudCard className="h-full p-6">
       <div className="flex items-center gap-3">
         <div className="rounded border border-primary/20 bg-primary/5 p-2 transition-all duration-300 group-hover:border-primary/30 group-hover:bg-primary/10">
           <Icon className="h-4 w-4 text-primary/70 transition-colors duration-300 group-hover:text-primary" />

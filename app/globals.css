@@ -97,7 +97,7 @@
   }
 }
 
-:is(#top, .orbital-home, footer.orbital-width) :focus-visible {
+:is(#top, .orbital-home, main > .orbital-width, footer.orbital-width) :focus-visible {
   outline: 3px solid hsl(var(--secondary));
   outline-offset: 5px;
 }
