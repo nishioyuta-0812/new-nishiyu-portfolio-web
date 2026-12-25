@@ -1,22 +1,13 @@
-import { HudCard } from '@/components/molecules/HudCard';
-import { LucideIcon } from 'lucide-react';
+import { Reveal } from '@/components/molecules/Reveal';
 
 interface ValueCardProps {
-  icon: LucideIcon;
   title: string;
   description: string;
 }
 
-export const ValueCard = ({ icon: Icon, title, description }: ValueCardProps) => {
-  return (
-    <HudCard className="h-full p-6">
-      <div className="flex items-center gap-3">
-        <div className="rounded border border-primary/20 bg-primary/5 p-2 transition-all duration-300 group-hover:border-primary/30 group-hover:bg-primary/10">
-          <Icon className="h-4 w-4 text-primary/70 transition-colors duration-300 group-hover:text-primary" />
-        </div>
-        <h3 className="font-jp text-lg font-semibold text-foreground/90">{title}</h3>
-      </div>
-      <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{description}</p>
-    </HudCard>
-  );
-};
+export const ValueCard = ({ title, description }: ValueCardProps) => (
+  <Reveal className="py-5 last:pb-0 motion-reduce:translate-y-0 motion-reduce:opacity-100">
+    <h3 className="font-semibold">{title}</h3>
+    <p className="mt-2 text-sm leading-relaxed text-subtle">{description}</p>
+  </Reveal>
+);

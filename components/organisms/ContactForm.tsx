@@ -1,6 +1,6 @@
 'use client';
 
-import { HudCard } from '@/components/molecules/HudCard';
+import { SectionHeader } from '@/components/molecules/SectionHeader';
 import { Button } from '@/components/ui/button';
 import {
   Form,
@@ -15,7 +15,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { CONTACT_EMAIL, buildMailBody, buildMailtoUrl } from '@/lib/contact-mail';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Copy, Mail, Send, User } from 'lucide-react';
+import { Copy, Send } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import * as z from 'zod';
 
@@ -35,7 +35,7 @@ const formSchema = z.object({
 });
 
 const INPUT_CLASSES =
-  'bg-card/80 border-primary/10 text-foreground/80 placeholder:text-muted-foreground/40 focus:border-primary/40 focus:ring-primary/20';
+  'rounded-sm border-line bg-card text-foreground placeholder:text-muted-foreground';
 
 export const ContactForm = () => {
   const { toast } = useToast();
@@ -65,7 +65,7 @@ export const ContactForm = () => {
       toast({ title: '宛先と入力内容をコピーしました' });
     } catch {
       toast({
-        variant: 'destructive',
+        className: 'border-destructive',
         title: 'コピーできませんでした',
         description: 'お手数ですが、入力内容を選択してコピーしてください。',
       });
@@ -75,125 +75,113 @@ export const ContactForm = () => {
   // 前回の「コピーしました」が残らないように、入力エラーのときも知らせる
   function onCopyInvalid() {
     toast({
-      variant: 'destructive',
+      className: 'border-destructive',
       title: 'コピーできませんでした',
       description: '入力エラーを直してから、もう一度お試しください。',
     });
   }
 
   return (
-    <HudCard className="p-6 md:p-8">
-      <div className="mb-2 flex items-center gap-2">
-        <div className="h-1.5 w-1.5 rounded-full bg-secondary/60" />
-        <span className="font-mono text-[10px] tracking-[0.25em] text-secondary/50">MSG-COMPOSE</span>
-      </div>
-      <h2 className="font-jp text-2xl font-semibold text-foreground/90">お問い合わせフォーム</h2>
-      <p className="mt-1 text-sm text-muted-foreground">
-        入力してボタンを押すと、メールアプリが開きます。メールアプリで送信すると完了です。
-      </p>
-      <div className="mt-6">
-        <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
-            <FormField
-              control={form.control}
-              name="name"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel className="font-mono text-xs tracking-wider text-primary/70">お名前</FormLabel>
-                  <FormControl>
-                    <div className="relative">
-                      <User className="absolute left-3 top-3 h-4 w-4 text-primary/40" />
-                      <Input className={`pl-9 ${INPUT_CLASSES}`} placeholder="山田 太郎" {...field} />
-                    </div>
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
-              name="email"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel className="font-mono text-xs tracking-wider text-primary/70">メールアドレス</FormLabel>
-                  <FormControl>
-                    <div className="relative">
-                      <Mail className="absolute left-3 top-3 h-4 w-4 text-primary/40" />
-                      <Input
-                        className={`pl-9 ${INPUT_CLASSES}`}
-                        placeholder="your@email.com"
-                        type="email"
-                        {...field}
-                      />
-                    </div>
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
-              name="subject"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel className="font-mono text-xs tracking-wider text-primary/70">件名</FormLabel>
-                  <FormControl>
-                    <Input className={INPUT_CLASSES} placeholder="お問い合わせ内容の要点" {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
-              name="message"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel className="font-mono text-xs tracking-wider text-primary/70">メッセージ</FormLabel>
-                  <FormControl>
-                    <Textarea
-                      placeholder="お問い合わせ内容の詳細をご記入ください"
-                      className={`min-h-[200px] ${INPUT_CLASSES}`}
-                      {...field}
-                    />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <Button
-              type="submit"
-              size="lg"
-              variant="hud"
-              className="w-full gap-2 focus-visible:ring-inset focus-visible:ring-primary-foreground focus-visible:ring-offset-primary"
-            >
-              <Send className="h-4 w-4" />
-              メールアプリを開く
-            </Button>
-            <div className="space-y-4 text-sm text-muted-foreground">
-              <p>
-                メールアプリが開かない場合は、宛先と入力内容をコピーして{' '}
-                <a
-                  href={`mailto:${CONTACT_EMAIL}`}
-                  className="text-primary/70 transition-colors duration-300 hover:text-primary"
-                >
-                  {CONTACT_EMAIL}
-                </a>{' '}
-                までお送りください。
-              </p>
-              <Button
-                type="button"
-                variant="hudOutline"
-                className="w-full gap-2"
-                onClick={form.handleSubmit(onCopy, onCopyInvalid)}
+    <section>
+      <SectionHeader
+        title="お問い合わせフォーム"
+        description="入力してボタンを押すと、メールアプリが開きます。メールアプリで送信すると完了です。"
+        className="mb-6"
+      />
+      <Form {...form}>
+        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+          <FormField
+            control={form.control}
+            name="name"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel className="text-foreground">お名前</FormLabel>
+                <FormControl>
+                  <Input className={INPUT_CLASSES} placeholder="山田 太郎" {...field} />
+                </FormControl>
+                <FormMessage className="text-secondary" />
+              </FormItem>
+            )}
+          />
+          <FormField
+            control={form.control}
+            name="email"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel className="text-foreground">メールアドレス</FormLabel>
+                <FormControl>
+                  <Input
+                    className={INPUT_CLASSES}
+                    placeholder="your@email.com"
+                    type="email"
+                    {...field}
+                  />
+                </FormControl>
+                <FormMessage className="text-secondary" />
+              </FormItem>
+            )}
+          />
+          <FormField
+            control={form.control}
+            name="subject"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel className="text-foreground">件名</FormLabel>
+                <FormControl>
+                  <Input className={INPUT_CLASSES} placeholder="お問い合わせ内容の要点" {...field} />
+                </FormControl>
+                <FormMessage className="text-secondary" />
+              </FormItem>
+            )}
+          />
+          <FormField
+            control={form.control}
+            name="message"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel className="text-foreground">メッセージ</FormLabel>
+                <FormControl>
+                  <Textarea
+                    placeholder="お問い合わせ内容の詳細をご記入ください"
+                    className={`min-h-[9rem] ${INPUT_CLASSES}`}
+                    {...field}
+                  />
+                </FormControl>
+                <FormMessage className="text-secondary" />
+              </FormItem>
+            )}
+          />
+          <Button
+            type="submit"
+            size="lg"
+            className="h-auto w-full gap-2 whitespace-normal rounded-sm px-3 py-3"
+          >
+            <Send className="h-4 w-4" />
+            メールアプリを開く
+          </Button>
+          <div className="space-y-4 text-sm leading-relaxed text-subtle">
+            <p>
+              メールアプリが開かない場合は、宛先と入力内容をコピーして{' '}
+              <a
+                href={`mailto:${CONTACT_EMAIL}`}
+                className="text-highlight hover:underline"
               >
-                <Copy className="h-4 w-4" />
-                宛先と入力内容をコピー
-              </Button>
-            </div>
-          </form>
-        </Form>
-      </div>
-    </HudCard>
+                {CONTACT_EMAIL}
+              </a>{' '}
+              までお送りください。
+            </p>
+            <Button
+              type="button"
+              variant="outline"
+              className="h-auto w-full gap-2 whitespace-normal rounded-sm border-line px-3 py-3 text-highlight hover:bg-muted hover:text-foreground"
+              onClick={form.handleSubmit(onCopy, onCopyInvalid)}
+            >
+              <Copy className="h-4 w-4" />
+              宛先と入力内容をコピー
+            </Button>
+          </div>
+        </form>
+      </Form>
+    </section>
   );
 };

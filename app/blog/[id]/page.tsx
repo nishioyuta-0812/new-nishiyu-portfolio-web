@@ -25,12 +25,10 @@ export default async function BlogPost({ params }: { params: { id: string } }) {
     .slice(0, 2);
 
   return (
-    <PageShell>
-      <div className="pt-8 md:pt-12">
-        <BlogPostHeader post={post} />
-        <BlogPostContent post={post} />
-        <RelatedPosts posts={relatedPosts} />
-      </div>
+    <PageShell className="max-w-3xl">
+      <BlogPostHeader post={post} />
+      <BlogPostContent post={post} />
+      <RelatedPosts posts={relatedPosts} />
     </PageShell>
   );
 }

@@ -4,7 +4,7 @@
 
 @layer base {
   :root {
-    /* ===== SEED OS — Refined HUD Minimal ===== */
+    /* ===== Orbital ===== */
     /* Surfaces (tuned to the literal hexes previously hardcoded: #060a14 / #0a0f1e) */
     --background: 223 54% 5%;
     --foreground: 210 40% 96%;
@@ -24,7 +24,6 @@
     /* Muted HUD */
     --muted: 222 30% 12%;
     --muted-foreground: 215 20% 65%;
-    --success: 142 70% 45%;
     --destructive: 0 72% 51%;
     --destructive-foreground: 210 40% 96%;
     /* Hairline borders */
@@ -45,11 +44,6 @@
 
     /* Type scale */
     --text-display: clamp(2.5rem, 1.5rem + 4vw, 4.25rem);
-    --text-h1: clamp(2.25rem, 1.5rem + 3vw, 3.25rem);
-    --text-h2: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
-
-    /* Rhythm */
-    --space-section: clamp(5rem, 12vh, 8rem);
   }
 }
 
@@ -118,34 +112,10 @@
 /* ===== SEED OS Utility Classes ===== */
 
 @layer utilities {
-  /* Ambient HUD grid — pair with a low opacity on the consumer (e.g. opacity-[0.02]) */
-  .bg-hud-grid {
-    background-image:
-      linear-gradient(hsl(var(--primary)) 1px, transparent 1px),
-      linear-gradient(90deg, hsl(var(--primary)) 1px, transparent 1px);
-    background-size: 60px 60px;
-  }
-
-  /* Film grain — pair with a low opacity on the consumer */
-  .bg-noise {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    background-size: 160px 160px;
-  }
-
   /* Minimal-FUI signature: 8px notched top-right corner */
   .hud-notch {
     clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%);
   }
-
-  /* Faint blue halo bleeding in from the top of the page */
-  .bg-top-vignette {
-    background: radial-gradient(
-      ellipse 80% 50% at 50% -20%,
-      hsl(var(--primary) / 0.08),
-      transparent
-    );
-  }
-
 }
 
 /* ===== Reduced Motion ===== */

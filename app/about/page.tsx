@@ -1,18 +1,10 @@
-"use client";
-
 import { ExperienceCard } from '@/components/molecules/ExperienceCard';
 import { PageHero } from '@/components/molecules/PageHero';
-import { Reveal } from '@/components/molecules/Reveal';
 import { SectionHeader } from '@/components/molecules/SectionHeader';
 import { ValueCard } from '@/components/molecules/ValueCard';
 import { CtaPanel } from '@/components/organisms/CtaPanel';
 import { PageShell } from '@/components/template/PageShell';
-import {
-  Heart,
-  Lightbulb,
-  Target,
-  Users,
-} from 'lucide-react';
+import Image from 'next/image';
 
 const EXPERIENCE = [
   {
@@ -52,22 +44,18 @@ const EDUCATION = [
 
 const VALUES = [
   {
-    icon: Heart,
     title: '品質へのこだわり',
     description: '単なる動作だけでなく、保守性、セキュリティ、パフォーマンスまで考慮した高品質なコードを追求します。',
   },
   {
-    icon: Users,
     title: 'チーム協業',
     description: '効果的なコミュニケーションと知識共有を通じて、チーム全体の成長に貢献します。',
   },
   {
-    icon: Lightbulb,
     title: '継続的学習',
     description: '技術の進化に合わせて常に新しい知識を吸収し、最適なソリューションを提供します。',
   },
   {
-    icon: Target,
     title: '目標達成への情熱',
     description: 'プロジェクトの目標達成に向けて、課題を積極的に解決し、価値を届けることに全力を注ぎます。',
   },
@@ -82,69 +70,64 @@ export default function About() {
         lead="技術を通じて、ユーザーとビジネスに価値を提供することを使命としています。フロントエンドからバックエンドまで、幅広い技術スタックを活用して、最適なソリューションを実現します。"
       />
 
-      {/* Career History */}
-      <section>
-        <Reveal className="mb-14">
-          <SectionHeader
-            title="経歴"
-            description="これまでのキャリアと主な成果をご紹介します。"
-          />
-        </Reveal>
-        <div className="space-y-6">
-          {EXPERIENCE.map((item, index) => (
-            <Reveal key={item.period} delay={index * 150}>
+      <div className="grid gap-y-10 border-t border-line pt-8 lg:grid-cols-[32%_1fr] lg:grid-rows-[auto_1fr] lg:gap-x-[8%] lg:pt-12">
+        <section>
+          <SectionHeader title="プロフィール" />
+          <div className="my-6 flex flex-wrap items-center gap-5">
+            <Image src="/images/yutaicon.JPG" alt="" width={96} height={96} className="rounded-full" />
+            <div>
+              <h3 className="text-2xl font-semibold">西尾 悠太</h3>
+              <p className="mt-1 text-sm text-subtle">Yuta Nishio</p>
+            </div>
+          </div>
+          <p className="text-sm leading-loose text-subtle">
+            5年以上のWeb開発経験を持つフルスタックエンジニアです。モダンな技術スタックを活用し、ユーザー体験と技術的完成度の両立を追求しています。
+          </p>
+        </section>
+
+        <section className="lg:row-span-2">
+          <SectionHeader title="経歴" description="これまでのキャリアと主な成果をご紹介します。" />
+          <ol className="ml-[3px] mt-8">
+            {EXPERIENCE.map((item) => (
               <ExperienceCard
-                type="work"
+                key={item.period}
                 title={item.role}
                 organization={item.company}
                 period={item.period}
                 description={item.description}
                 tags={item.tags}
               />
-            </Reveal>
-          ))}
-          {EDUCATION.map((item, index) => (
-            <Reveal key={item.period} delay={(EXPERIENCE.length + index) * 150}>
+            ))}
+            {EDUCATION.map((item) => (
               <ExperienceCard
-                type="education"
+                key={item.period}
                 title={item.degree}
                 organization={item.school}
                 period={item.period}
                 description={item.description}
               />
-            </Reveal>
-          ))}
-        </div>
-      </section>
+            ))}
+          </ol>
+        </section>
 
-      {/* Values */}
-      <section>
-        <Reveal className="mb-14">
-          <SectionHeader
-            title="価値観"
-            description="エンジニアとしての信念と大切にしていること"
-          />
-        </Reveal>
-        <div className="grid gap-6 sm:grid-cols-2">
-          {VALUES.map((value, index) => (
-            <Reveal key={value.title} delay={index * 150}>
-              <ValueCard icon={value.icon} title={value.title} description={value.description} />
-            </Reveal>
-          ))}
-        </div>
-      </section>
+        <section>
+          <SectionHeader title="価値観" description="エンジニアとしての信念と大切にしていること" />
+          <div className="mt-6 divide-y divide-line border-t border-line">
+            {VALUES.map((value) => (
+              <ValueCard key={value.title} {...value} />
+            ))}
+          </div>
+        </section>
+      </div>
 
-      {/* Call to Action */}
-      <Reveal>
-        <CtaPanel
-          title="一緒に素晴らしいものを作りましょう"
-          description="新しいプロジェクトや機会についてのご相談をお待ちしています。"
-          links={[
-            { href: '/contact', text: 'お問い合わせ' },
-            { href: '/projects', text: 'プロジェクトを見る' },
-          ]}
-        />
-      </Reveal>
+      <CtaPanel
+        title="一緒に素晴らしいものを作りましょう"
+        description="新しいプロジェクトや機会についてのご相談をお待ちしています。"
+        links={[
+          { href: '/contact', text: 'お問い合わせ' },
+          { href: '/projects', text: 'プロジェクトを見る' },
+        ]}
+      />
     </PageShell>
   );
 }
