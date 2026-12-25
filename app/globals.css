@@ -29,6 +29,10 @@
     --destructive-foreground: 210 40% 96%;
     /* Hairline borders */
     --border: 213 50% 14%;
+    --paper: 0 0% 100%;
+    --line: 214 36% 22%;
+    --subtle: 214 30% 75%;
+    --highlight: 209 100% 71%;
     --input: 213 50% 14%;
     --ring: 210 100% 56%;
     /* Chart colors */
@@ -64,33 +68,45 @@
   }
 }
 
-/* ===== SEED OS Animations ===== */
-
-@keyframes cursor-blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  html[data-boot] .boot-overlay {
+    display: flex;
+  }
 }
+
+@layer components {
+  .bg-orbit {
+    background: radial-gradient(ellipse closest-side, hsl(var(--primary) / 0.36), transparent);
+  }
+
+  .orbital-width {
+    @apply mx-auto w-[88%] max-w-[1240px] md:w-[86%];
+  }
+
+  .orbital-link {
+    @apply inline-flex items-center gap-2 py-2 text-[13px] font-medium hover:text-highlight md:gap-4 md:text-sm;
+  }
+
+  .orbital-heading {
+    @apply flex items-center gap-4 text-[clamp(1.875rem,3.1vw,3rem)] font-semibold leading-tight tracking-tight;
+  }
+
+  .orbital-heading::before {
+    content: '';
+    @apply h-[0.5em] w-1.5 -skew-x-[22deg] bg-primary;
+  }
+}
+
+:is(#top, .orbital-home, footer.orbital-width) :focus-visible {
+  outline: 3px solid hsl(var(--secondary));
+  outline-offset: 5px;
+}
+
+/* ===== SEED OS Animations ===== */
 
 @keyframes holo-shimmer {
   0% { background-position: -200% 0; }
   100% { background-position: 200% 0; }
-}
-
-@keyframes cockpit-boot {
-  0% { clip-path: inset(50% 50% 50% 50%); opacity: 0; }
-  30% { clip-path: inset(45% 0% 45% 0%); opacity: 0.5; }
-  60% { clip-path: inset(20% 0% 20% 0%); opacity: 0.8; }
-  100% { clip-path: inset(0% 0% 0% 0%); opacity: 1; }
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-20px); }
-}
-
-@keyframes rotate {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
 }
 
 @keyframes twinkle {
@@ -101,11 +117,6 @@
 /* ===== SEED OS Utility Classes ===== */
 
 @layer utilities {
-  /* Signature glow — homepage hero name only */
-  .text-glow {
-    text-shadow: 0 0 24px hsl(var(--primary) / 0.35);
-  }
-
   /* Ambient HUD grid — pair with a low opacity on the consumer (e.g. opacity-[0.02]) */
   .bg-hud-grid {
     background-image:

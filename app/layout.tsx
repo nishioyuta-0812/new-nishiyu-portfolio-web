@@ -33,6 +33,43 @@ export default function RootLayout({
 }) {
   return (
     <html lang="ja" suppressHydrationWarning>
+      <head>
+        {/* 静的 HTML の初回描画より前に、起動画面の表示を決める。 */}
+        <script dangerouslySetInnerHTML={{ __html: `
+          {
+            let boot;
+            window.startSeedBoot = () => {
+              if (boot) return boot;
+              try {
+                if (sessionStorage.getItem('seed-booted')) return;
+                sessionStorage.setItem('seed-booted', '1');
+              } catch { return; }
+              if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+              boot = new AbortController();
+              const skip = event => {
+                event.preventDefault();
+                event.stopPropagation();
+                boot.abort();
+              };
+              const limit = setTimeout(() => boot.abort(), 5000);
+              boot.signal.addEventListener('abort', () => {
+                clearTimeout(limit);
+                delete document.documentElement.dataset.boot;
+                removeEventListener('click', skip, true);
+                removeEventListener('keydown', skip, true);
+                removeEventListener('pagehide', skip);
+              }, { once: true });
+              addEventListener('click', skip, true);
+              addEventListener('keydown', skip, true);
+              addEventListener('pagehide', skip);
+              document.documentElement.dataset.boot = '';
+              return boot;
+            };
+            if (location.pathname === '/') window.startSeedBoot();
+          }
+        ` }} />
+      </head>
       <body
         className={`${inter.variable} ${notoSansJP.variable} ${jetbrainsMono.variable} font-sans`}
       >

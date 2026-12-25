@@ -1,6 +1,10 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+declare global {
+  interface Window {
+    startSeedBoot?: () => AbortController | undefined;
+  }
+}
 
 const BOOT_MESSAGES = [
   'INITIALIZING SEED OS v2.0...',
@@ -12,68 +16,65 @@ const BOOT_MESSAGES = [
 const TYPE_INTERVAL_MS = 25;
 const COMPLETE_DELAY_MS = 300;
 
-interface BootSequenceProps {
-  onComplete: () => void;
+// サイト内の初回遷移でも、描画前に起動画面を有効にする。
+function showBootText(node: HTMLSpanElement | null) {
+  const boot = window.startSeedBoot?.();
+  if (!boot || boot.signal.aborted) return;
+  if (!node) {
+    boot.abort();
+    return;
+  }
+
+  let message = 0;
+  let length = 0;
+  let completeTimer: number;
+  const interval = window.setInterval(() => {
+    const text = BOOT_MESSAGES[message];
+    if (length <= text.length) {
+      node.textContent = text.slice(0, length++);
+    } else {
+      message++;
+      length = 0;
+      if (message === BOOT_MESSAGES.length) {
+        clearInterval(interval);
+        completeTimer = window.setTimeout(() => boot.abort(), COMPLETE_DELAY_MS);
+      }
+    }
+  }, TYPE_INTERVAL_MS);
+
+  boot.signal.addEventListener('abort', () => {
+    clearInterval(interval);
+    clearTimeout(completeTimer);
+  }, { once: true });
 }
 
-export const BootSequence = ({ onComplete }: BootSequenceProps) => {
-  const [bootText, setBootText] = useState('');
-
-  useEffect(() => {
-    let msgIndex = 0;
-    let charIdx = 0;
-    let completeTimer: NodeJS.Timeout | undefined;
-
-    const bootInterval = setInterval(() => {
-      if (msgIndex < BOOT_MESSAGES.length) {
-        if (charIdx <= BOOT_MESSAGES[msgIndex].length) {
-          setBootText(BOOT_MESSAGES[msgIndex].substring(0, charIdx));
-          charIdx++;
-        } else {
-          msgIndex++;
-          charIdx = 0;
-          if (msgIndex >= BOOT_MESSAGES.length) {
-            clearInterval(bootInterval);
-            completeTimer = setTimeout(onComplete, COMPLETE_DELAY_MS);
-          }
-        }
-      }
-    }, TYPE_INTERVAL_MS);
-
-    return () => {
-      clearInterval(bootInterval);
-      if (completeTimer) clearTimeout(completeTimer);
-    };
-  }, [onComplete]);
-
+export const BootSequence = () => {
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-background">
+    <div className="boot-overlay fixed inset-0 z-[100] hidden items-center justify-center bg-background">
       <div className="text-center">
         <div className="relative mb-8">
           <svg viewBox="0 0 100 100" className="mx-auto h-24 w-24">
             <polygon
               points="50,5 90,27.5 90,72.5 50,95 10,72.5 10,27.5"
               fill="none"
-              stroke="hsl(210 100% 56%)"
+              className="animate-pulse stroke-primary"
               strokeWidth="0.5"
               opacity="0.5"
-              className="animate-pulse"
             />
             <polygon
               points="50,20 75,35 75,65 50,80 25,65 25,35"
-              fill="hsl(210 100% 56% / 0.05)"
-              stroke="hsl(210 100% 56%)"
+              className="fill-primary/5 stroke-primary"
               strokeWidth="0.5"
               opacity="0.8"
             />
-            <circle cx="50" cy="50" r="5" fill="hsl(210 100% 56%)" opacity="0.8">
+            <circle cx="50" cy="50" r="5" className="fill-primary" opacity="0.8">
               <animate attributeName="r" values="3;6;3" dur="2s" repeatCount="indefinite" />
               <animate attributeName="opacity" values="0.5;1;0.5" dur="2s" repeatCount="indefinite" />
             </circle>
           </svg>
         </div>
         <p className="font-mono text-sm tracking-widest text-primary">
-          {bootText}
+          <span ref={showBootText} />
           <span className="animate-pulse">_</span>
         </p>
         <div className="mx-auto mt-4 h-[2px] w-48 overflow-hidden rounded bg-primary/10">
