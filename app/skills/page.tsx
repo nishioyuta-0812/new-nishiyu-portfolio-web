@@ -104,7 +104,7 @@ export default function Skills() {
             <dl className="divide-y divide-line">
               {skills.map((skill) => (
                 <div key={skill.name} className="grid grid-cols-[1fr_auto] items-baseline gap-x-4 gap-y-1 py-4 first:pt-0 last:pb-0 lg:grid-cols-[32%_1fr_auto]">
-                  <dt className="font-mono text-[15px] font-medium">{skill.name}</dt>
+                  <dt className="font-mono text-[0.9375rem] font-medium">{skill.name}</dt>
                   {'description' in skill && (
                     <dd className="col-span-2 text-sm leading-relaxed text-subtle lg:col-span-1">{skill.description}</dd>
                   )}

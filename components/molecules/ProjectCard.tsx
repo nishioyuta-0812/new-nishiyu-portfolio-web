@@ -10,7 +10,7 @@ interface ProjectCardProps {
 export const ProjectCard = ({ project }: ProjectCardProps) => (
   <article className="grid items-center gap-6 border-t border-line pt-8 md:grid-cols-2 md:gap-[4%] md:pt-12">
     <div className="relative aspect-[4/3]">
-      <Image src={project.image} alt={project.title} fill className="object-contain" />
+      <Image src={`${project.image}?w=1200&fm=webp`} alt={project.name} fill className="object-contain" />
     </div>
     <div className="text-sm leading-relaxed text-subtle md:text-[15px]">
       <p className="font-mono text-[13px]">{project.period}</p>
