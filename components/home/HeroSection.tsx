@@ -1,171 +1,95 @@
-'use client';
-
-import { TypingTitle } from '@/components/home/TypingTitle';
-import { Button } from '@/components/ui/button';
+import { Starfield } from '@/components/home/Starfield';
 import type { SeedPhase } from '@/hooks/use-seed-awakening';
+import { ArrowRight } from 'lucide-react';
+import Image from 'next/image';
 import Link from 'next/link';
-
-const JOB_TITLES = ['Software Engineer', 'フルスタックエンジニア'] as const;
-
-/**
- * 覚醒中の色(#a855f7 / #c084fc 等)はシネマ演出の検疫ゾーンとして
- * リテラルのまま維持する。アイドル時の色はトークンを使う。
- */
 
 interface HeroSectionProps {
   phase: SeedPhase;
-  isVisible: boolean;
-  isBooted: boolean;
   onAvatarActivate: () => void;
 }
 
-export const HeroSection = ({
-  phase,
-  isVisible,
-  isBooted,
-  onAvatarActivate,
-}: HeroSectionProps) => {
-  const isAwakening = phase === 'shatter' || phase === 'awaken' || phase === 'power';
+export const HeroSection = ({ phase, onAvatarActivate }: HeroSectionProps) => {
+  const charged = phase === 'awaken' || phase === 'power';
+  const isAwakening = phase === 'shatter' || charged;
+  const activeOrbit = phase === 'descend' || isAwakening;
 
   return (
-    <section className="flex min-h-screen flex-col items-center justify-center gap-10 text-center">
-      {/* Profile Image with HUD frame */}
-      <div
-        className={`relative transition-all duration-1000 transform ${
-          isVisible ? 'translate-y-0 opacity-100 scale-100' : '-translate-y-20 opacity-0 scale-90'
-        }`}
-      >
-        {/* Target lock frame */}
-        <div className="absolute -inset-6 transition-all duration-500">
-          <svg viewBox="0 0 200 200" className="h-full w-full" style={{
-            animation: `rotate ${phase === 'shatter' || phase === 'awaken' ? '2s' : phase === 'power' ? '4s' : '20s'} linear infinite`,
-          }}>
-            <circle cx="100" cy="100" r="90" fill="none"
-              stroke={phase !== 'idle' && phase !== 'settle' ? '#a855f7' : 'hsl(210 100% 56%)'}
-              strokeWidth={phase === 'shatter' || phase === 'awaken' ? '0.8' : '0.3'}
-              opacity={phase === 'shatter' || phase === 'awaken' ? '0.7' : phase === 'power' ? '0.5' : '0.3'}
-              strokeDasharray="10 5" />
+    <section className="relative isolate [--avatar:min(48vw,194px)] md:[--avatar:min(17.5vw,252px)]">
+      <Starfield phase={phase} />
+      <div className="orbital-width relative grid items-center justify-items-center py-10 text-center md:min-h-[clamp(480px,57vh,566px)] md:grid-cols-[1fr_calc(2*var(--avatar))_1fr] md:pb-0 md:pt-8 md:text-left">
+        <div className="md:justify-self-start">
+          <p className="flex items-center justify-center gap-3 text-[clamp(0.9375rem,1.4vw,1.25rem)] font-medium tracking-wide text-highlight md:justify-start md:before:h-0.5 md:before:w-6 md:before:bg-secondary">
+            Software Engineer
+          </p>
+          <h1 className="mt-2 whitespace-nowrap font-jp text-[46px] font-bold leading-tight tracking-[0.015em] md:mt-3 md:text-[clamp(2.5rem,5.3vw,4.75rem)]">
+            西尾 悠太
+          </h1>
+          <p className="mt-3 hidden text-[clamp(1.125rem,2vw,1.875rem)] tracking-wider text-subtle md:block">
+            Yuta Nishio
+          </p>
+        </div>
+
+        <div className="relative grid h-[calc(1.94*var(--avatar))] place-items-center">
+          <svg
+            aria-hidden
+            viewBox="-300 -120 600 240"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth=".4"
+            className="pointer-events-none absolute -z-10 w-[calc(6*var(--avatar))] max-w-none overflow-visible bg-orbit text-primary"
+          >
+            <g transform="rotate(-13)">
+              <ellipse rx="275" ry="73" opacity=".28" />
+              <ellipse rx="267" ry="70" opacity=".16" />
+              <ellipse rx="182" ry="70" strokeDasharray="1 2.5" opacity=".6" />
+              <circle cx="145" cy="-42.3" r="1.7" className="fill-secondary stroke-none" />
+              <circle cx="-145" cy="42.3" r="1.4" className="fill-highlight" />
+            </g>
+            <circle r="77" opacity=".25" />
+            <circle r="68" strokeDasharray=".4 2.57" strokeWidth="2" opacity=".65"
+              stroke={activeOrbit ? '#a855f7' : undefined} />
+            <circle r="62" pathLength="360" strokeDasharray="60 120" strokeWidth=".8" />
+            <path d="M-81 0h8M81 0h-8M0-81v8M0 81v-8" className="stroke-secondary" />
+            <circle r="53" stroke={activeOrbit ? '#c084fc' : undefined} />
           </svg>
-        </div>
-        <div className="absolute -inset-4 transition-all duration-500">
-          <svg viewBox="0 0 180 180" className="h-full w-full" style={{
-            animation: `rotate ${phase === 'shatter' || phase === 'awaken' ? '1.5s' : phase === 'power' ? '3s' : '15s'} linear infinite reverse`,
-          }}>
-            <circle cx="90" cy="90" r="80" fill="none"
-              stroke={phase !== 'idle' && phase !== 'settle' ? '#c084fc' : 'hsl(44 80% 55%)'}
-              strokeWidth={phase === 'shatter' || phase === 'awaken' ? '0.8' : '0.3'}
-              opacity={phase === 'shatter' || phase === 'awaken' ? '0.6' : phase === 'power' ? '0.4' : '0.2'}
-              strokeDasharray="5 10" />
-          </svg>
-        </div>
-
-        {/* HUD corner brackets */}
-        <div className="pointer-events-none absolute -inset-3">
-          {(['top-0 left-0 border-t-2 border-l-2', 'top-0 right-0 border-t-2 border-r-2', 'bottom-0 left-0 border-b-2 border-l-2', 'bottom-0 right-0 border-b-2 border-r-2'] as const).map((pos, i) => (
-            <div key={i} className={`absolute h-4 w-4 ${pos} transition-colors duration-500 ${
-              isAwakening ? 'border-[#a855f7]/80' : 'border-primary/50'
-            }`} />
-          ))}
-        </div>
-
-        <div
-          className="relative h-36 w-36 cursor-pointer overflow-hidden rounded-full border active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent/60"
-          role="button"
-          tabIndex={0}
-          aria-label="SEED覚醒エフェクトを発動"
-          onClick={onAvatarActivate}
-          onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onAvatarActivate(); } }}
-          style={{
-            borderColor: isAwakening
-              ? 'rgba(168, 85, 247, 0.7)'
-              : phase === 'settle'
-                ? 'rgba(168, 85, 247, 0.25)'
-                : 'rgba(30, 144, 255, 0.3)',
-            boxShadow: (phase === 'awaken' || phase === 'power')
-              ? undefined
-              : phase === 'settle'
-                ? '0 0 40px rgba(168, 85, 247, 0.15)'
-                : '0 0 30px rgba(30, 144, 255, 0.2), inset 0 0 20px rgba(30, 144, 255, 0.1)',
-            animation: (phase === 'awaken' || phase === 'power')
-              ? 'avatar-purple-aura 2s ease-out forwards'
-              : phase === 'shatter'
-                ? 'avatar-seed-zoom 1s ease-out forwards'
-                : 'float 6s ease-in-out infinite',
-            transition: 'border-color 0.5s, box-shadow 0.5s',
-          }}
-        >
-          <img
-            src="/images/yutaicon.JPG"
-            alt="西尾悠太のプロフィール写真"
-            width={144}
-            height={144}
-            className="h-full w-full object-cover"
-          />
-          {/* Purple iris overlay during awakening */}
-          <div className={`absolute inset-0 transition-all duration-500 ${
-            phase === 'shatter' || phase === 'awaken'
-              ? 'bg-[#a855f7]/25'
-              : phase === 'power'
-                ? 'bg-[#a855f7]/10'
-                : 'bg-gradient-to-b from-primary/5 to-transparent'
-          }`} style={
-            phase === 'awaken' ? { animation: 'iris-purple-overlay 1.5s ease-out forwards' } : {}
-          } />
-        </div>
-
-        {/* Status label */}
-        <div className={`absolute -bottom-6 left-1/2 -translate-x-1/2 rounded-sm border bg-card/80 px-3 py-0.5 transition-all duration-500 ${
-          isAwakening ? 'border-[#a855f7]/50' : 'border-primary/20'
-        }`}>
-          <span className={`font-mono text-[10px] tracking-[0.25em] transition-colors duration-500 ${
-            isAwakening ? 'text-[#c084fc]' : 'text-primary/60'
-          }`}>
-            {isAwakening ? 'SEED MODE' : 'PILOT VERIFIED'}
-          </span>
-        </div>
-      </div>
-
-      {/* Name and Title */}
-      <div className={`mt-4 space-y-5 transition-all duration-1000 delay-300 transform ${
-        isVisible ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'
-      }`}>
-        <h1 className="font-jp text-[length:var(--text-display)] font-bold tracking-wide text-foreground text-glow">
-          西尾 悠太
-        </h1>
-        <TypingTitle titles={JOB_TITLES} isActive={isBooted} />
-        <p className="mx-auto max-w-[40rem] leading-relaxed text-muted-foreground sm:text-lg">
-          5年以上のWeb開発経験を持つフルスタックエンジニアです。
-          モダンな技術スタックを活用し、ユーザー体験と技術的完成度の両立を追求しています。
-        </p>
-      </div>
-
-      {/* Action Buttons */}
-      <div className={`flex flex-col gap-4 sm:flex-row transition-all duration-1000 delay-500 transform ${
-        isVisible ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'
-      }`}>
-        <Button asChild size="lg" variant="hud">
-          <Link href="/projects">
-            <span className="flex items-center gap-2">
-              <span className="font-mono text-xs opacity-60">▶</span>
-              VIEW PROJECTS
+          <button
+            type="button"
+            aria-label="SEED覚醒エフェクトを発動"
+            onClick={onAvatarActivate}
+            className="relative h-[var(--avatar)] w-[var(--avatar)] overflow-hidden rounded-full border border-primary/30 shadow-glow-md transition-[border-color,box-shadow] duration-500 hover:border-highlight"
+            style={{
+              borderColor: isAwakening ? 'rgba(168, 85, 247, 0.7)'
+                : phase === 'settle' ? 'rgba(168, 85, 247, 0.25)' : undefined,
+              boxShadow: phase === 'settle' ? '0 0 40px rgba(168, 85, 247, 0.15)' : undefined,
+              animation: charged ? 'avatar-purple-aura 2s ease-out forwards'
+                : phase === 'shatter' ? 'avatar-seed-zoom 1s ease-out forwards' : undefined,
+            }}
+          >
+            <Image src="/images/yutaicon.JPG" alt="西尾悠太のプロフィール写真" width={400} height={400} priority />
+            <span
+              className={`absolute inset-0 transition-colors duration-500 ${
+                phase === 'shatter' || phase === 'awaken' ? 'bg-[#a855f7]/25'
+                  : phase === 'power' ? 'bg-[#a855f7]/10' : ''
+              }`}
+              style={phase === 'awaken' ? { animation: 'iris-purple-overlay 1.5s ease-out forwards' } : undefined}
+            />
+          </button>
+          {isAwakening && (
+            <span className="absolute top-[80%] whitespace-nowrap rounded-sm border border-[#a855f7]/50 bg-card/90 px-3 py-1 font-mono text-[10px] tracking-[0.25em] text-[#c084fc]">
+              SEED MODE
             </span>
-          </Link>
-        </Button>
-        <Button asChild size="lg" variant="hudOutline">
-          <Link href="/contact">
-            <span className="flex items-center gap-2">
-              <span className="font-mono text-xs opacity-60">◇</span>
-              CONTACT ME
-            </span>
-          </Link>
-        </Button>
-      </div>
+          )}
+        </div>
 
-      {/* Scroll indicator */}
-      <div className={`mt-8 transition-all duration-1000 delay-700 ${isVisible ? 'opacity-100' : 'opacity-0'}`}>
-        <div className="flex flex-col items-center gap-2">
-          <span className="font-mono text-[10px] tracking-[0.25em] text-muted-foreground/70">SCROLL</span>
-          <div className="h-8 w-[1px] animate-pulse bg-gradient-to-b from-primary/40 to-transparent" />
+        <div className="max-w-[346px] md:justify-self-end">
+          <p className="text-left text-[clamp(0.875rem,1.13vw,1rem)] leading-[1.9] text-foreground/[0.82] [text-wrap:pretty] md:leading-loose md:[text-wrap:balance]">
+            5年以上のWeb開発経験を持つフルスタックエンジニアです。
+            モダンな技術スタックを活用し、ユーザー体験と技術的完成度の両立を追求しています。
+          </p>
+          <Link href="/about" className="orbital-link mt-3 border-b border-primary md:mt-5">
+            私について <ArrowRight aria-hidden size={18} className="text-highlight" />
+          </Link>
         </div>
       </div>
     </section>

@@ -15,6 +15,10 @@ const config: Config = {
         sm: 'calc(var(--radius) - 4px)',
       },
       colors: {
+        paper: 'hsl(var(--paper) / <alpha-value>)',
+        line: 'hsl(var(--line) / <alpha-value>)',
+        subtle: 'hsl(var(--subtle) / <alpha-value>)',
+        highlight: 'hsl(var(--highlight) / <alpha-value>)',
         background: 'hsl(var(--background) / <alpha-value>)',
         foreground: 'hsl(var(--foreground) / <alpha-value>)',
         card: {

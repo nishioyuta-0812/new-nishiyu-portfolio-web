@@ -1,47 +1,32 @@
 'use client';
 
 import { NAV_ITEMS } from '@/lib/navigation';
-import { cn } from '@/lib/utils';
+import { ArrowUpRight } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
-export const Navigation = () => {
+export const Navigation = ({ onNavigate }: { onNavigate?: () => void }) => {
   const pathname = usePathname();
 
   return (
-    <nav className="hidden items-center justify-center gap-1 md:flex" aria-label="メインナビゲーション">
-      {NAV_ITEMS.map((item) => {
-        const isActive = pathname === item.href;
-
-        return (
-          <Link
-            key={item.href}
-            href={item.href}
-            className={cn(
-              'group relative flex items-center gap-1.5 px-3 py-2 text-xs font-semibold uppercase tracking-[0.15em] transition-colors duration-300',
-              isActive
-                ? 'text-foreground'
-                : 'text-muted-foreground/70 hover:text-foreground/90'
-            )}
-          >
-            <span
-              className={cn(
-                'font-mono text-[10px] font-normal transition-colors duration-300',
-                isActive ? 'text-secondary' : 'text-muted-foreground/60 group-hover:text-primary/80'
-              )}
-            >
-              {item.code}
-            </span>
-            <span>{item.label}</span>
-            <span
-              className={cn(
-                'absolute inset-x-3 bottom-0 h-px origin-left bg-primary transition-transform duration-300',
-                isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-50'
-              )}
-            />
-          </Link>
-        );
-      })}
+    <nav
+      aria-label="メインナビゲーション"
+      className={onNavigate
+        ? 'grid gap-1'
+        : 'hidden items-center gap-[3vw] md:flex'}
+    >
+      {NAV_ITEMS.map(({ href, label }) => (
+        <Link
+          key={href}
+          href={href}
+          onClick={onNavigate}
+          aria-current={pathname === href ? 'page' : undefined}
+          className="flex items-center gap-3 py-3 hover:text-highlight aria-[current=page]:text-highlight md:last:rounded-full md:last:border md:last:border-line md:last:px-5 md:last:py-2.5 md:last:hover:border-current"
+        >
+          {label}
+          {href === '/contact' && <ArrowUpRight aria-hidden size={20} />}
+        </Link>
+      ))}
     </nav>
   );
 };

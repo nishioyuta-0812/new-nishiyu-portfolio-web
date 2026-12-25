@@ -33,6 +33,18 @@ export default function RootLayout({
 }) {
   return (
     <html lang="ja" suppressHydrationWarning>
+      <head>
+        {/* 静的 HTML の初回描画より前に、起動画面の表示を決める。 */}
+        <script dangerouslySetInnerHTML={{ __html: `
+          try {
+            if (location.pathname === '/' && !sessionStorage.getItem('seed-booted')) {
+              sessionStorage.setItem('seed-booted', '1');
+              if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
+                document.documentElement.dataset.boot = '';
+            }
+          } catch {}
+        ` }} />
+      </head>
       <body
         className={`${inter.variable} ${notoSansJP.variable} ${jetbrainsMono.variable} font-sans`}
       >
