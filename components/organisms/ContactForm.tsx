@@ -59,8 +59,10 @@ export const ContactForm = () => {
 
   async function onCopy(values: z.infer<typeof formSchema>) {
     try {
-      await navigator.clipboard.writeText(`件名: ${values.subject}\n${buildMailBody(values)}`);
-      toast({ title: '入力内容をコピーしました' });
+      await navigator.clipboard.writeText(
+        `宛先: ${CONTACT_EMAIL}\n件名: ${values.subject}\n${buildMailBody(values)}`
+      );
+      toast({ title: '宛先と入力内容をコピーしました' });
     } catch {
       toast({
         variant: 'destructive',
@@ -68,6 +70,15 @@ export const ContactForm = () => {
         description: 'お手数ですが、入力内容を選択してコピーしてください。',
       });
     }
+  }
+
+  // 前回の「コピーしました」が残らないように、入力エラーのときも知らせる
+  function onCopyInvalid() {
+    toast({
+      variant: 'destructive',
+      title: 'コピーできませんでした',
+      description: '入力エラーを直してから、もう一度お試しください。',
+    });
   }
 
   return (
@@ -150,13 +161,18 @@ export const ContactForm = () => {
                 </FormItem>
               )}
             />
-            <Button type="submit" size="lg" variant="hud" className="w-full gap-2">
+            <Button
+              type="submit"
+              size="lg"
+              variant="hud"
+              className="w-full gap-2 focus-visible:ring-inset focus-visible:ring-primary-foreground focus-visible:ring-offset-primary"
+            >
               <Send className="h-4 w-4" />
               メールアプリを開く
             </Button>
             <div className="space-y-4 text-sm text-muted-foreground">
               <p>
-                メールアプリが開かない場合は、入力内容をコピーして{' '}
+                メールアプリが開かない場合は、宛先と入力内容をコピーして{' '}
                 <a
                   href={`mailto:${CONTACT_EMAIL}`}
                   className="text-primary/70 transition-colors duration-300 hover:text-primary"
@@ -169,10 +185,10 @@ export const ContactForm = () => {
                 type="button"
                 variant="hudOutline"
                 className="w-full gap-2"
-                onClick={form.handleSubmit(onCopy)}
+                onClick={form.handleSubmit(onCopy, onCopyInvalid)}
               >
                 <Copy className="h-4 w-4" />
-                入力内容をコピー
+                宛先と入力内容をコピー
               </Button>
             </div>
           </form>
