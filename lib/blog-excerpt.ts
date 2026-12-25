@@ -3,7 +3,7 @@ import { fromMarkdown } from 'mdast-util-from-markdown';
 
 function plainText(node: Root | Content): string {
   if (node.type === 'text' || node.type === 'inlineCode' || node.type === 'code') {
-    return node.value.replace(/(?:https?:)?\/\/[^\s。、！？]+/gi, '');
+    return node.value.replace(/(?:https?:)?\/\/[!-~]+/gi, '');
   }
   if (node.type === 'break') return ' ';
   if (!('children' in node)) return '';

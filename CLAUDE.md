@@ -33,7 +33,7 @@ This is a Next.js portfolio website for a software engineer with static export c
 
 Use PageShell on inner pages for width and vertical spacing. PageHero combines the English and Japanese titles in one h1. Articles use BlogPostHeader for the h1 and render Markdown h1 as h2. SectionHeader pairs a gold dot with an h2. Use CtaPanel for closing links and TagList with `size="sm"` for flush-left tags. BlogCard also renders related posts.
 
-Use Reveal with `hooks/use-scroll-reveal.ts` for short entrances. Keep content visible with reduced motion. Preserve the timing in `hooks/use-seed-awakening.ts`, the effect in `components/home/SeedAwakening.tsx` and the keyframes in `app/seed-awakening.css`. Keep the avatar centered horizontally.
+Use Reveal with `hooks/use-scroll-reveal.ts` for short entrances. Do not add per-page IntersectionObservers. Keep content visible with reduced motion. Preserve the timing in `hooks/use-seed-awakening.ts`, the effect in `components/home/SeedAwakening.tsx` and the keyframes in `app/seed-awakening.css`. Keep the avatar centered horizontally.
 
 ### Data Management
 
@@ -64,6 +64,8 @@ Environment variables required:
 Orbital keeps the SEED cockpit orbit, sight marks and stars in the homepage hero. Use thin dividers, space and small dots on inner pages. Keep the first content visible above the fold. Show images without dark overlays.
 
 - ThemeProvider forces dark mode. Use the HSL tokens in `app/globals.css` through `tailwind.config.ts`. Use foreground and subtle for text, line for dividers, blue for actions, gold for small accents and purple only during awakening.
+- Never hardcode color values in components. The only exception is `components/home/SeedAwakening.tsx`.
+- Use CSS alone for animations. Do not add animation libraries.
 - `app/layout.tsx` loads Inter, Noto Sans JP and JetBrains Mono. Use the mono face for dates, periods and technology names. PageHero uses `--text-display`.
 - Start with the mobile layout. At wide widths, place the profile beside the timeline and contact information beside the form. Separate blog dates from titles and keep articles in one reading column.
 

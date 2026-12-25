@@ -10,7 +10,7 @@ interface BlogPostHeaderProps {
 export const BlogPostHeader = ({ post }: BlogPostHeaderProps) => (
   <header className="space-y-5">
     <PostMeta date={post.date} readTime={post.readTime} />
-    <h1 className="text-3xl font-bold leading-snug [text-wrap:balance] md:text-4xl md:leading-snug">{post.title}</h1>
+    <h1 className="text-3xl font-bold leading-snug [text-wrap:balance] [word-break:auto-phrase] md:text-4xl md:leading-snug">{post.title}</h1>
     {post.tags.length > 0 && <TagList tags={post.tags} size="sm" />}
     {post.description && <p className="leading-loose text-subtle">{post.description}</p>}
     {post.image && (
