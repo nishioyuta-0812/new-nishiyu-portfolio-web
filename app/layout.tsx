@@ -36,13 +36,38 @@ export default function RootLayout({
       <head>
         {/* 静的 HTML の初回描画より前に、起動画面の表示を決める。 */}
         <script dangerouslySetInnerHTML={{ __html: `
-          try {
-            if (location.pathname === '/' && !sessionStorage.getItem('seed-booted')) {
-              sessionStorage.setItem('seed-booted', '1');
-              if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
-                document.documentElement.dataset.boot = '';
-            }
-          } catch {}
+          {
+            let boot;
+            window.startSeedBoot = () => {
+              if (boot) return boot;
+              try {
+                if (sessionStorage.getItem('seed-booted')) return;
+                sessionStorage.setItem('seed-booted', '1');
+              } catch { return; }
+              if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+              boot = new AbortController();
+              const skip = event => {
+                event.preventDefault();
+                event.stopPropagation();
+                boot.abort();
+              };
+              const limit = setTimeout(() => boot.abort(), 5000);
+              boot.signal.addEventListener('abort', () => {
+                clearTimeout(limit);
+                delete document.documentElement.dataset.boot;
+                removeEventListener('click', skip, true);
+                removeEventListener('keydown', skip, true);
+                removeEventListener('pagehide', skip);
+              }, { once: true });
+              addEventListener('click', skip, true);
+              addEventListener('keydown', skip, true);
+              addEventListener('pagehide', skip);
+              document.documentElement.dataset.boot = '';
+              return boot;
+            };
+            if (location.pathname === '/') window.startSeedBoot();
+          }
         ` }} />
       </head>
       <body

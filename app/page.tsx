@@ -13,7 +13,7 @@ export default function Home() {
   const { phase, trigger } = useSeedAwakening();
 
   return (
-    <div className="orbital-home overflow-clip antialiased">
+    <div className="orbital-home overflow-hidden antialiased">
       <BootSequence />
       <SeedAwakening phase={phase} />
       <div

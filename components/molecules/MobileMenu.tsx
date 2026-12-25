@@ -9,7 +9,7 @@ export const MobileMenu = () => {
 
   return (
     <Sheet open={isOpen} onOpenChange={setIsOpen}>
-      <SheetTrigger className="flex items-center gap-3 py-3 pl-3 md:hidden">
+      <SheetTrigger className="flex items-center gap-3 py-3 pl-3 [@media(min-width:48em)]:hidden">
         Menu
         <span className="h-2 w-6 border-y border-current" />
       </SheetTrigger>

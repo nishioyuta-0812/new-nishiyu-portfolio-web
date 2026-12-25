@@ -1,6 +1,10 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+declare global {
+  interface Window {
+    startSeedBoot?: () => AbortController | undefined;
+  }
+}
 
 const BOOT_MESSAGES = [
   'INITIALIZING SEED OS v2.0...',
@@ -12,63 +16,39 @@ const BOOT_MESSAGES = [
 const TYPE_INTERVAL_MS = 25;
 const COMPLETE_DELAY_MS = 300;
 
+// サイト内の初回遷移でも、描画前に起動画面を有効にする。
+function showBootText(node: HTMLSpanElement | null) {
+  const boot = window.startSeedBoot?.();
+  if (!boot || boot.signal.aborted) return;
+  if (!node) {
+    boot.abort();
+    return;
+  }
+
+  let message = 0;
+  let length = 0;
+  let completeTimer: number;
+  const interval = window.setInterval(() => {
+    const text = BOOT_MESSAGES[message];
+    if (length <= text.length) {
+      node.textContent = text.slice(0, length++);
+    } else {
+      message++;
+      length = 0;
+      if (message === BOOT_MESSAGES.length) {
+        clearInterval(interval);
+        completeTimer = window.setTimeout(() => boot.abort(), COMPLETE_DELAY_MS);
+      }
+    }
+  }, TYPE_INTERVAL_MS);
+
+  boot.signal.addEventListener('abort', () => {
+    clearInterval(interval);
+    clearTimeout(completeTimer);
+  }, { once: true });
+}
+
 export const BootSequence = () => {
-  const [bootText, setBootText] = useState('');
-  const started = useRef(false);
-
-  useEffect(() => {
-    const { dataset } = document.documentElement;
-    // サイト内の移動では layout の初期化スクリプトが再実行されない。
-    if (dataset.boot === undefined && !started.current) {
-      try {
-        if (sessionStorage.getItem('seed-booted')) return;
-        sessionStorage.setItem('seed-booted', '1');
-      } catch {
-        return;
-      }
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    }
-    started.current = true;
-    dataset.boot = '';
-
-    function skip(event?: Event) {
-      event?.preventDefault();
-      event?.stopPropagation();
-      delete dataset.boot;
-      clearInterval(bootInterval);
-      clearTimeout(completeTimer);
-      window.removeEventListener('keydown', skip, true);
-      window.removeEventListener('click', skip, true);
-      window.removeEventListener('pagehide', skip);
-    }
-
-    window.addEventListener('keydown', skip, true);
-    window.addEventListener('click', skip, true);
-    window.addEventListener('pagehide', skip);
-
-    let msgIndex = 0;
-    let charIdx = 0;
-    let completeTimer: NodeJS.Timeout | undefined;
-
-    const bootInterval = setInterval(() => {
-      if (msgIndex < BOOT_MESSAGES.length) {
-        if (charIdx <= BOOT_MESSAGES[msgIndex].length) {
-          setBootText(BOOT_MESSAGES[msgIndex].substring(0, charIdx));
-          charIdx++;
-        } else {
-          msgIndex++;
-          charIdx = 0;
-          if (msgIndex >= BOOT_MESSAGES.length) {
-            clearInterval(bootInterval);
-            completeTimer = setTimeout(skip, COMPLETE_DELAY_MS);
-          }
-        }
-      }
-    }, TYPE_INTERVAL_MS);
-
-    return () => skip();
-  }, []);
-
   return (
     <div className="boot-overlay fixed inset-0 z-[100] hidden items-center justify-center bg-background">
       <div className="text-center">
@@ -94,7 +74,7 @@ export const BootSequence = () => {
           </svg>
         </div>
         <p className="font-mono text-sm tracking-widest text-primary">
-          {bootText}
+          <span ref={showBootText} />
           <span className="animate-pulse">_</span>
         </p>
         <div className="mx-auto mt-4 h-[2px] w-48 overflow-hidden rounded bg-primary/10">

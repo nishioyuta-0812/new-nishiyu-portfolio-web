@@ -13,7 +13,7 @@ export const Navigation = ({ onNavigate }: { onNavigate?: () => void }) => {
       aria-label="メインナビゲーション"
       className={onNavigate
         ? 'grid gap-1'
-        : 'hidden items-center gap-[3vw] md:flex'}
+        : 'hidden items-center gap-[3vw] [@media(min-width:48em)]:flex'}
     >
       {NAV_ITEMS.map(({ href, label }) => (
         <Link

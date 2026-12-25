@@ -15,7 +15,7 @@ export const ProjectsSection = () => (
       {PROJECTS.map(({ name, image, period, description, tags, links }) => (
         <article key={name} className="grid grid-cols-[min(32%,220px)_1fr] gap-[5%] sm:items-center lg:grid-cols-[37%_1fr] lg:gap-[6%] [&:first-child_img]:scale-[1.35]">
           <div className="relative aspect-square overflow-hidden rounded-lg bg-paper">
-            <Image src={image} alt="" fill loading="eager" className="object-contain" />
+            <Image src={`${image}?w=900&fm=webp`} alt="" fill loading="eager" className="object-contain" />
           </div>
           <div>
             <p className="font-mono text-xs text-subtle md:text-[13px]">{period}</p>
